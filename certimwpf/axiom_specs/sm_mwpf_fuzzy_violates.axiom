@@ -1,0 +1,59 @@
+mod sm_mwpf_fuzzy_violates
+
+// AXIOM-SM model of unmodified `yuewuo/mwpf v0.2.19` (`f64_weight`, EPSILON = 1e-10
+// scaled to integer tick eps = 10 at scale 1e11) on a 3-body hyperedge `e = {v0, v1, v2}`
+// with weight `w_e = 500000000000` (5.0 * 1e11) and exact OPT primal = 500000000000.
+// Because `OrderedFloat::le` admits `growth <= weight + 10` (fuzzy EPSILON tolerance),
+// growing a dual step overshoots `edge_weight` and emits a false optimality certificate
+// (`dual_obj > primal_opt`).
+
+machine MwpfFuzzyDualMachine {
+  state {
+    y0: u64,
+    y1: u64,
+    y2: u64,
+    dual_obj: u64
+  }
+
+  init() {
+    y0 = 0;
+    y1 = 0;
+    y2 = 0;
+    dual_obj = 0
+  }
+
+  // Fuzzy dual growth: matches `mwpf/src/dual_module_pq.rs:295` where `OrderedFloat::le`
+  // permits `new_growth <= 500000000000 + 10` (EPSILON = 1e-10).
+  action grow_fuzzy(dt: u64)
+    req dt > 0
+    req dt <= 200000000000
+    req y0 <= 600000000000
+    req y1 <= 600000000000
+    req y2 <= 600000000000
+    req y0 + y1 + y2 + dt + dt + dt <= 500000000010 {
+    y0 = y0 + dt;
+    y1 = y1 + dt;
+    y2 = y2 + dt;
+    dual_obj = dual_obj + dt + dt + dt
+  }
+
+  // Uncertified LP tuning step admitting up to `fuzzy_eps = 10` slack violation.
+  action tune_fuzzy(dy0: u64)
+    req dy0 > 0
+    req dy0 <= 10
+    req y0 <= 600000000000
+    req y1 <= 600000000000
+    req y2 <= 600000000000
+    req y0 + y1 + y2 + dy0 <= 500000000010 {
+    y0 = y0 + dy0;
+    dual_obj = dual_obj + dy0
+  }
+
+  inv exact_dual_feasible {
+    y0 + y1 + y2 <= 500000000000
+  }
+
+  inv weak_duality_sound {
+    dual_obj <= 500000000000
+  }
+}

@@ -1,0 +1,69 @@
+mod ftfm_stochastic_vnu
+
+fn unpack_mem(packed: i64) -> i64 with [pure] {
+  if packed >= 256 then { packed - 256 } else { packed }
+}
+
+fn unpack_bit(packed: i64) -> i64 with [pure] {
+  if packed >= 256 then { 1 } else { 0 }
+}
+
+/// Dec 3, 2026 1-bit Stochastic Flat Tracking Forecast Memory (`FTFM`) Variable-Node Unit
+/// (Cai, Ruebenacke & Gross, arXiv:2612.06457v1).
+///
+/// Degree-6 QEC VNU receiving 6 one-bit check messages `c0..c5 in {0, 1}`, channel error
+/// probability `p_ch in [0, 255]` (Q0.8), factorized tracking forecast memory `mem_p in [0, 255]`
+/// (Q0.8, updated exclusively from check messages with relaxation beta = 1/16), previous output
+/// bit `prev_bit in {0, 1}`, and PRNG threshold `rng_u8 in [0, 255]`.
+///
+/// Output packed as `(out_bit << 8) + mem_next` (using `+` over disjoint fields to avoid
+/// equivalent `^ -> |` mutants in AxiomSpecMut v2).
+///
+/// Proves exhaustively across all 2.15 * 10^9 input states:
+/// 1. Probability closure: `0 <= mem_next <= 255` and `out_bit in {0, 1}`,
+/// 2. Exact hold-state invariance on 3-vs-3 check tie (`sum_c == 3 => mem_next == mem_p`),
+/// 3. Exact Q0.8 relaxation error envelope when updating (`sum_c != 3`):
+///    `|16 * mem_next - (15 * mem_p + target)| <= 8` (<= 0.5 LSB = 2^-9 probability error!),
+/// 4. Exact contraction monotonicity (`sum_c > 3 => mem_next >= mem_p`, `sum_c < 3 => mem_next <= mem_p`),
+/// 5. Exact stochastic comparator bit emission from factorized `(mem_next + p_ch) >> 1`.
+fn ftfm_vnu_step(
+  c0: i64,
+  c1: i64,
+  c2: i64,
+  c3: i64,
+  c4: i64,
+  c5: i64,
+  p_ch: i64,
+  mem_p: i64,
+  prev_bit: i64,
+  rng_u8: i64
+) -> i64 with [pure]
+  req (c0 == 0 || c0 == 1) && (c1 == 0 || c1 == 1) && (c2 == 0 || c2 == 1)
+  req (c3 == 0 || c3 == 1) && (c4 == 0 || c4 == 1) && (c5 == 0 || c5 == 1)
+  req p_ch >= 0 && p_ch <= 255
+  req mem_p >= 0 && mem_p <= 255
+  req prev_bit == 0 || prev_bit == 1
+  req rng_u8 >= 0 && rng_u8 <= 255
+  ens ret >= 0 && ret <= 511
+  ens unpack_mem(ret) >= 0 && unpack_mem(ret) <= 255
+  ens unpack_bit(ret) == 0 || unpack_bit(ret) == 1
+  ens ((c0 + c1 + c2 + c3 + c4 + c5) != 3 || unpack_mem(ret) == mem_p)
+  ens ((c0 + c1 + c2 + c3 + c4 + c5) <= 3 || unpack_mem(ret) >= mem_p)
+  ens ((c0 + c1 + c2 + c3 + c4 + c5) >= 3 || unpack_mem(ret) <= mem_p)
+  ens ((c0 + c1 + c2 + c3 + c4 + c5) <= 3 || ((unpack_mem(ret) << 4) + 7 >= ((mem_p << 4) - mem_p) + 255 && (((mem_p << 4) - mem_p) + 255) + 8 >= (unpack_mem(ret) << 4)))
+  ens ((c0 + c1 + c2 + c3 + c4 + c5) >= 3 || ((unpack_mem(ret) << 4) + 8 >= ((mem_p << 4) - mem_p) && ((mem_p << 4) - mem_p) + 7 >= (unpack_mem(ret) << 4)))
+  ens (unpack_bit(ret) == (if ((unpack_mem(ret) + p_ch) >> 1) > rng_u8 then { 1 } else { 0 })) {
+  let sum_c: i64 = c0 + c1 + c2 + c3 + c4 + c5;
+  let hold: i64 = if sum_c == 3 then { 1 } else { 0 };
+  let maj_one: i64 = if sum_c > 3 then { 1 } else { if sum_c < 3 then { 0 } else { prev_bit } };
+  let step_up: i64 = ((255 - mem_p) + 8) >> 4;
+  let step_dn: i64 = (mem_p + 8) >> 4;
+  let mem_next: i64 = if hold == 1 then {
+    mem_p
+  } else {
+    if maj_one == 1 then { mem_p + step_up } else { mem_p - step_dn }
+  };
+  let eff_p: i64 = (mem_next + p_ch) >> 1;
+  let out_bit: i64 = if eff_p > rng_u8 then { 1 } else { 0 };
+  (out_bit << 8) + mem_next
+}

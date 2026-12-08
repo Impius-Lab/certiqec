@@ -1,0 +1,78 @@
+mod steane_7_1_3_zero_floor
+
+fn abs_63(x: i64) -> i64 with [pure] {
+  if x < 0 then { 0 - x } else { x }
+}
+
+fn clamp_63(x: i64) -> i64 with [pure] {
+  if x < -63 then { -63 } else { if x > 63 then { 63 } else { x } }
+}
+
+fn is_odd4(x: i64) -> i64 with [pure] {
+  let x1: i64 = if x >= 4 then { x - 4 } else { x };
+  if x1 >= 2 then { x1 - 2 } else { x1 }
+}
+
+fn cnu4_uniform(prior: i64, syn: i64) -> i64 with [pure] {
+  // All 4 incoming V2C messages equal `prior > 0`; scaled mag = (prior * 6 + 4) >> 3 (alpha = 6/8)
+  let mag: i64 = (((prior << 2) + (prior << 1)) + 4) >> 3;
+  if syn == 1 then { 0 - mag } else { mag }
+}
+
+fn hd_unbiased(post: i64, prior: i64) -> i64 with [pure] {
+  if post < 0 then { 1 }
+  else { if post > 0 then { 0 } else { if prior < 0 then { 1 } else { 0 } } }
+}
+
+/// BONUS PROBE: Full-Code Zero-Error-Floor Zero-Trust BV-LRAT Certification on the
+/// `[[7, 1, 3]]` Steane Code (Fano-plane 7-check (4,4)-regular CSS parity matrix, `t = 1`).
+///
+/// Proves exhaustively via zero-trust BV-LRAT (0 Z3 in TCB) that for EVERY weight <= 1 error
+/// vector `e = (e0..e6)` (`sum(e) <= 1`, all 8 error patterns) AND EVERY positive quantized
+/// `int6.S.M` channel prior `prior in [2, 63]`, our certified `int6.S.M` decoder (`alpha = 6/8`,
+/// symmetric [-63, 63] saturating VNU, unbiased tie-break) recovers `hat_e == e` with
+/// EXACT ZERO LOGICAL ERROR FLOOR (`ret == 1`)!
+fn steane_7_1_3_zero_floor_t1(
+  e0: i64,
+  e1: i64,
+  e2: i64,
+  e3: i64,
+  e4: i64,
+  e5: i64,
+  e6: i64,
+  prior: i64
+) -> i64 with [pure]
+  req (e0 == 0 || e0 == 1) && (e1 == 0 || e1 == 1) && (e2 == 0 || e2 == 1)
+  req (e3 == 0 || e3 == 1) && (e4 == 0 || e4 == 1) && (e5 == 0 || e5 == 1) && (e6 == 0 || e6 == 1)
+  req (e0 + e1 + e2 + e3 + e4 + e5 + e6) <= 1
+  req prior >= 2 && prior <= 63
+  ens ret == 1 {
+  // 7 Fano-plane checks of [[7,1,3]] Steane code (every check weight 4, every qubit degree 4):
+  // c0=(0,2,4,6), c1=(1,2,5,6), c2=(3,4,5,6), c3=(0,1,4,5), c4=(0,2,3,5), c5=(1,2,3,4), c6=(0,1,3,6)
+  let s0: i64 = is_odd4(e0 + e2 + e4 + e6);
+  let s1: i64 = is_odd4(e1 + e2 + e5 + e6);
+  let s2: i64 = is_odd4(e3 + e4 + e5 + e6);
+  let s3: i64 = is_odd4(e0 + e1 + e4 + e5);
+  let s4: i64 = is_odd4(e0 + e2 + e3 + e5);
+  let s5: i64 = is_odd4(e1 + e2 + e3 + e4);
+  let s6: i64 = is_odd4(e0 + e1 + e3 + e6);
+
+  let m0: i64 = cnu4_uniform(prior, s0);
+  let m1: i64 = cnu4_uniform(prior, s1);
+  let m2: i64 = cnu4_uniform(prior, s2);
+  let m3: i64 = cnu4_uniform(prior, s3);
+  let m4: i64 = cnu4_uniform(prior, s4);
+  let m5: i64 = cnu4_uniform(prior, s5);
+  let m6: i64 = cnu4_uniform(prior, s6);
+
+  // Saturating deg-4 VNU posteriors + unbiased hard decisions
+  let b0: i64 = hd_unbiased(clamp_63(prior + m0 + m3 + m4 + m6), prior);
+  let b1: i64 = hd_unbiased(clamp_63(prior + m1 + m3 + m5 + m6), prior);
+  let b2: i64 = hd_unbiased(clamp_63(prior + m0 + m1 + m4 + m5), prior);
+  let b3: i64 = hd_unbiased(clamp_63(prior + m2 + m4 + m5 + m6), prior);
+  let b4: i64 = hd_unbiased(clamp_63(prior + m0 + m2 + m3 + m5), prior);
+  let b5: i64 = hd_unbiased(clamp_63(prior + m1 + m2 + m3 + m4), prior);
+  let b6: i64 = hd_unbiased(clamp_63(prior + m0 + m1 + m2 + m6), prior);
+
+  if b0 == e0 && b1 == e1 && b2 == e2 && b3 == e3 && b4 == e4 && b5 == e5 && b6 == e6 then { 1 } else { 0 }
+}

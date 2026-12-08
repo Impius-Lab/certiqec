@@ -1,0 +1,61 @@
+{
+  "binwire_fn_hash_hex": "a02805c35a1db81cf1cb650a409833b3a53f788570ef596dbb7ae60674df564e",
+  "certification_level": "Tier3BvLratZeroTrust",
+  "file": "C:\\Users\\Houssem\\Documents\\research\\axiom-science\\wave4e_certimwpf\\axiom_specs\\certimwpf_u128_dual_cert.axiom",
+  "function": "certimwpf_u128_weak_duality_cover",
+  "hash_verified": true,
+  "mode": "certify",
+  "obligations_certified": 3,
+  "ok": true,
+  "receipt_blake3_hex": "135486af5ddf4ce9120b720e9ba4a1f6a42eaeaebb92be25c9914b4ecfd10601",
+  "receipt_checked": false,
+  "receipts": [
+    {
+      "binwire_fn_hash_hex": "a02805c35a1db81cf1cb650a409833b3a53f788570ef596dbb7ae60674df564e",
+      "clauses_added": 1,
+      "cnf_hash_hex": "0c1f0365718ca091d3da29ebbe846417d818e5c3fca76ae8ef5e6bbf791841d2",
+      "fn_name": "certimwpf_u128_weak_duality_cover::certimwpf_u128_weak_duality_cover_ensures_0",
+      "lrat_hash_hex": "212b2b1366b89235ca20563a7931c9e347832703b8cf3ac3a53d087e0d3cbc37",
+      "num_orig_clauses": 2,
+      "num_vars": 1,
+      "rat_steps": 0,
+      "receipt_blake3_hex": "ec6054d36e65db0f71fa1783346de88207af09548ea03bd0834c3c6aead062e4",
+      "rup_steps": 1,
+      "vc_hash_hex": "c5daadf93dce1a35ba0e0fcd5fe9ad38c180c1452e494c17ad9e94d8c8ed2189"
+    },
+    {
+      "binwire_fn_hash_hex": "a02805c35a1db81cf1cb650a409833b3a53f788570ef596dbb7ae60674df564e",
+      "clauses_added": 3322,
+      "cnf_hash_hex": "55ba172cf3d24c0af8f2c2433b2454094a0096751589b7bdf82e42dc624cff84",
+      "fn_name": "certimwpf_u128_weak_duality_cover::certimwpf_u128_weak_duality_cover_E0318_SPEC_ARITH_OVERFLOW_ens_1_0",
+      "lrat_hash_hex": "67eb249b15c821820b4cfeff72698aeed6edead33a47807c20b0c373581a1603",
+      "num_orig_clauses": 15513,
+      "num_vars": 5553,
+      "rat_steps": 0,
+      "receipt_blake3_hex": "56ae839c047b46d3640d934c8ee9cdc56ffbd5fc5f6aa8fa19e2fd1bcce368ff",
+      "rup_steps": 3322,
+      "vc_hash_hex": "a79999d83d8af94f16f7eee417f4b737aeccb0806957981232dce570487f6bd0"
+    },
+    {
+      "binwire_fn_hash_hex": "a02805c35a1db81cf1cb650a409833b3a53f788570ef596dbb7ae60674df564e",
+      "clauses_added": 45295,
+      "cnf_hash_hex": "bf8c715efbe05740c4d0286be44d8a84f4b02d62bf11558215309a5b53eca6ee",
+      "fn_name": "certimwpf_u128_weak_duality_cover::certimwpf_u128_weak_duality_cover_ensures_1",
+      "lrat_hash_hex": "25c51a30381e8f220a53ad5732db23fa4cae314031fb67f2b0af00393b6b11a2",
+      "num_orig_clauses": 17679,
+      "num_vars": 6190,
+      "rat_steps": 0,
+      "receipt_blake3_hex": "fa5869bd81f8f2f427d2adc2f54ebc532537bd375aaa07200fa42492a09cc249",
+      "rup_steps": 45295,
+      "vc_hash_hex": "aecca867869ea83e3e61d10c4ff49f0681dc152bb21f18ab38f64666949f2122"
+    }
+  ],
+  "solver_used": "cadical_lrat",
+  "status": "VERIFIED_LRAT",
+  "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+  "tcb_verify_latency_us": 104284,
+  "total_orig_clauses": 33194,
+  "total_rat_steps": 0,
+  "total_rup_steps": 48618,
+  "total_vars": 11744
+}

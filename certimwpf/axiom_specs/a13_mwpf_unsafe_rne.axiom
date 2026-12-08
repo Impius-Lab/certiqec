@@ -1,0 +1,39 @@
+mod a13_mwpf_unsafe_rne
+
+// Uncertified round-to-nearest (RNE) IEEE-754 f64 dual arithmetic matching
+// unmodified `yuewuo/mwpf v0.2.19` (`src/ordered_float.rs`, `src/dual_module_pq.rs`,
+// `src/dual_module.rs:645`, `src/relaxer_optimizer.rs`).
+// AXIOM v12.0.1 A13-v2 (`--mode interval-soundness`) MUST flag EVERY function below
+// with Z3 QF_FP-verified CRITICAL findings (`VIOLATIONS_FOUND`).
+
+fn mwpf_rne_dual_sum_upper(y0: f64, y1: f64, y2: f64) -> f64 with [pure] {
+  (y0 + y1) + y2
+}
+
+fn mwpf_rne_dual_obj_lower(y0: f64, y1: f64, y2: f64) -> f64 with [pure] {
+  (y0 + y1) + y2
+}
+
+fn mwpf_rne_edge_slack_upper(weight: f64, y0: f64, y1: f64) -> f64 with [pure] {
+  let growth = y0 + y1;
+  weight - growth
+}
+
+fn mwpf_rne_grow_step_lower(slack: f64, rate: f64) -> f64 with [div]
+  req slack >= 0.0
+  req rate > 0.0 {
+  slack / rate
+}
+
+fn mwpf_rne_scale_ratio_upper(edge_sum: f64, edge_weight: f64) -> f64 with [div]
+  req edge_sum >= 0.0
+  req edge_weight > 0.0 {
+  edge_sum / edge_weight
+}
+
+fn mwpf_int_ceil_trunc_upper(lo: u64, hi: u64, denom: u64) -> u64 with [div]
+  req denom > 0
+  req hi <= 1000000000
+  req lo <= hi {
+  hi / denom
+}

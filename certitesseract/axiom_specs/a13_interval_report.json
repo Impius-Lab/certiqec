@@ -1,0 +1,204 @@
+{
+  "unsafe_rne_rc": 1,
+  "unsafe_rne": {
+    "status": "VIOLATIONS_FOUND",
+    "files_audited": 1,
+    "functions_audited": 6,
+    "clean_count": 0,
+    "violations_found": 6,
+    "verified_functions": [],
+    "findings": [
+      {
+        "rule_id": "A13_RNE_SHRINKAGE_RATIONAL_BOUND",
+        "severity": "CRITICAL",
+        "file": "C:\\Users\\Houssem\\Documents\\research\\axiom-science\\wave5b_certitesseract\\axiom_specs\\a13_tesseract_unsafe_rne.axiom",
+        "function": "tesseract_rne_detcost_lower",
+        "summary": "IEEE 754 RNE shrinkage on rational `lo` bound (1/10) in 'tesseract_rne_detcost_lower': RNE evaluates to 1.00000000000000006e-1 (0x3fb999999999999a) vs Z3 QF_FP RTN bound 9.99999999999999917e-2 (0x3fb9999999999999)",
+        "minimized_witness": {
+          "denominator": 10.0,
+          "k": 10.0,
+          "numerator": 1.0,
+          "w": 1.0
+        },
+        "witness_outputs": {
+          "bound_side": "lo",
+          "computed_rne": 0.1,
+          "computed_rne_bits_hex": "0x3fb999999999999a",
+          "denominator": 10.0,
+          "exact_directed": 0.09999999999999999,
+          "exact_directed_bits_hex": "0x3fb9999999999999",
+          "exact_exceeds_bound": true,
+          "numerator": 1.0,
+          "violation_kind": "rne_shrinkage_rational_bound",
+          "z3_qf_fp_rounding_mode": "RTN"
+        },
+        "z3_verified": true,
+        "remediation_hint": "Widen rational lower bounds outward with `next_down_f64(num / den)` or `(num / den) * (1.0 - eps)` so RNE upward rounding never shrinks above the exact rational threshold."
+      },
+      {
+        "rule_id": "A13_FLOAT_NON_OUTWARD_ROUNDING",
+        "severity": "CRITICAL",
+        "file": "C:\\Users\\Houssem\\Documents\\research\\axiom-science\\wave5b_certitesseract\\axiom_specs\\a13_tesseract_unsafe_rne.axiom",
+        "function": "tesseract_rne_hsum3_lower",
+        "summary": "Non-outward IEEE 754 round-to-nearest lower bound in 'tesseract_rne_hsum3_lower': computed lo=5.00000000000000000e-1 (0x3fe0000000000000) > exact RTN bound 4.99999999999999944e-1 (0x3fdfffffffffffff)",
+        "minimized_witness": {
+          "c0": 0.1,
+          "c1": 0.3,
+          "c2": 0.1
+        },
+        "witness_outputs": {
+          "bound_side": "lo",
+          "computed_lo": 0.5,
+          "computed_lo_bits_hex": "0x3fe0000000000000",
+          "exact_rtn_lo": 0.49999999999999994,
+          "exact_rtn_lo_bits_hex": "0x3fdfffffffffffff",
+          "lo_exceeds_exact": true,
+          "violation_kind": "float_rne_lower_bound_shrinkage"
+        },
+        "z3_verified": true,
+        "remediation_hint": "Widen floating-point lower bounds outward using IEEE 754 `FE_DOWNWARD` / `next_down_f64(...)` or a conservative `*(1.0 - eps)` ULP margin so `lo <= exact` always holds."
+      },
+      {
+        "rule_id": "A13_FLOAT_NON_OUTWARD_ROUNDING",
+        "severity": "CRITICAL",
+        "file": "C:\\Users\\Houssem\\Documents\\research\\axiom-science\\wave5b_certitesseract\\axiom_specs\\a13_tesseract_unsafe_rne.axiom",
+        "function": "tesseract_rne_hsum5_lower",
+        "summary": "Non-outward IEEE 754 round-to-nearest lower bound in 'tesseract_rne_hsum5_lower': computed lo=9.00000000000000022e-1 (0x3feccccccccccccd) > exact RTN bound 8.99999999999999911e-1 (0x3feccccccccccccc)",
+        "minimized_witness": {
+          "c0": 0.1,
+          "c1": 0.3,
+          "c2": 0.1,
+          "c3": 0.3,
+          "c4": 0.1
+        },
+        "witness_outputs": {
+          "bound_side": "lo",
+          "computed_lo": 0.9,
+          "computed_lo_bits_hex": "0x3feccccccccccccd",
+          "exact_rtn_lo": 0.8999999999999999,
+          "exact_rtn_lo_bits_hex": "0x3feccccccccccccc",
+          "lo_exceeds_exact": true,
+          "violation_kind": "float_rne_lower_bound_shrinkage"
+        },
+        "z3_verified": true,
+        "remediation_hint": "Widen floating-point lower bounds outward using IEEE 754 `FE_DOWNWARD` / `next_down_f64(...)` or a conservative `*(1.0 - eps)` ULP margin so `lo <= exact` always holds."
+      },
+      {
+        "rule_id": "A13_FLOAT_NON_OUTWARD_ROUNDING",
+        "severity": "CRITICAL",
+        "file": "C:\\Users\\Houssem\\Documents\\research\\axiom-science\\wave5b_certitesseract\\axiom_specs\\a13_tesseract_unsafe_rne.axiom",
+        "function": "tesseract_rne_incr_update_lower",
+        "summary": "Non-outward IEEE 754 round-to-nearest lower bound in 'tesseract_rne_incr_update_lower': computed lo=-9.99999999999999778e-1 (0xbfeffffffffffffe) > exact RTN bound -1.00000000000000022e0 (0xbff0000000000001)",
+        "minimized_witness": {
+          "h_prev": 1.0000000000000002,
+          "new_dc": 1.0000000000000002,
+          "old_dc": 3.0000000000000004
+        },
+        "witness_outputs": {
+          "bound_side": "lo",
+          "computed_lo": -0.9999999999999998,
+          "computed_lo_bits_hex": "0xbfeffffffffffffe",
+          "exact_rtn_lo": -1.0000000000000002,
+          "exact_rtn_lo_bits_hex": "0xbff0000000000001",
+          "lo_exceeds_exact": true,
+          "violation_kind": "float_rne_lower_bound_shrinkage"
+        },
+        "z3_verified": true,
+        "remediation_hint": "Widen floating-point lower bounds outward using IEEE 754 `FE_DOWNWARD` / `next_down_f64(...)` or a conservative `*(1.0 - eps)` ULP margin so `lo <= exact` always holds."
+      },
+      {
+        "rule_id": "A13_FLOAT_NON_OUTWARD_ROUNDING",
+        "severity": "CRITICAL",
+        "file": "C:\\Users\\Houssem\\Documents\\research\\axiom-science\\wave5b_certitesseract\\axiom_specs\\a13_tesseract_unsafe_rne.axiom",
+        "function": "tesseract_rne_fscore_lower",
+        "summary": "Non-outward IEEE 754 round-to-nearest lower bound in 'tesseract_rne_fscore_lower': computed lo=4.00000000000000089e0 (0x4010000000000001) > exact RTN bound 4.00000000000000000e0 (0x4010000000000000)",
+        "minimized_witness": {
+          "g_cost": 1.0000000000000002,
+          "h_cost": 3.0000000000000004
+        },
+        "witness_outputs": {
+          "bound_side": "lo",
+          "computed_lo": 4.000000000000001,
+          "computed_lo_bits_hex": "0x4010000000000001",
+          "exact_rtn_lo": 4.0,
+          "exact_rtn_lo_bits_hex": "0x4010000000000000",
+          "lo_exceeds_exact": true,
+          "violation_kind": "float_rne_lower_bound_shrinkage"
+        },
+        "z3_verified": true,
+        "remediation_hint": "Widen floating-point lower bounds outward using IEEE 754 `FE_DOWNWARD` / `next_down_f64(...)` or a conservative `*(1.0 - eps)` ULP margin so `lo <= exact` always holds."
+      },
+      {
+        "rule_id": "A13_FLOAT_NON_OUTWARD_ROUNDING",
+        "severity": "CRITICAL",
+        "file": "C:\\Users\\Houssem\\Documents\\research\\axiom-science\\wave5b_certitesseract\\axiom_specs\\a13_tesseract_unsafe_rne.axiom",
+        "function": "tesseract_rne_goal_cost_upper",
+        "summary": "Non-outward IEEE 754 round-to-nearest upper bound in 'tesseract_rne_goal_cost_upper': computed hi=1.00000000000000000e0 (0x3ff0000000000000) < exact RTP bound 1.00000000000000022e0 (0x3ff0000000000001)",
+        "minimized_witness": {
+          "g0": 1.0,
+          "g1": 1.1102230246251565e-16
+        },
+        "witness_outputs": {
+          "bound_side": "hi",
+          "computed_hi": 1.0,
+          "computed_hi_bits_hex": "0x3ff0000000000000",
+          "exact_exceeds_hi": true,
+          "exact_rtp_hi": 1.0000000000000002,
+          "exact_rtp_hi_bits_hex": "0x3ff0000000000001",
+          "violation_kind": "float_rne_upper_bound_shrinkage"
+        },
+        "z3_verified": true,
+        "remediation_hint": "Widen floating-point upper bounds outward using IEEE 754 `FE_UPWARD` / `next_up_f64(...)` or a conservative `*(1.0 + eps)` ULP margin (`eps >= 2^-51`) so `exact <= hi` always holds."
+      }
+    ],
+    "skipped_functions": []
+  },
+  "certified_rtn_rc": 0,
+  "certified_rtn": {
+    "status": "CLEAN",
+    "files_audited": 1,
+    "functions_audited": 6,
+    "clean_count": 6,
+    "violations_found": 0,
+    "verified_functions": [
+      {
+        "file": "C:\\Users\\Houssem\\Documents\\research\\axiom-science\\wave5b_certitesseract\\axiom_specs\\a13_certitesseract_rtn_clean.axiom",
+        "function": "certi_rtn_detcost_lower",
+        "rule_id": "A13_INTERVAL_SOUNDNESS",
+        "verdict": "VERIFIED_UNSAT"
+      },
+      {
+        "file": "C:\\Users\\Houssem\\Documents\\research\\axiom-science\\wave5b_certitesseract\\axiom_specs\\a13_certitesseract_rtn_clean.axiom",
+        "function": "certi_rtn_hsum3_lower",
+        "rule_id": "A13_INTERVAL_SOUNDNESS",
+        "verdict": "VERIFIED_UNSAT"
+      },
+      {
+        "file": "C:\\Users\\Houssem\\Documents\\research\\axiom-science\\wave5b_certitesseract\\axiom_specs\\a13_certitesseract_rtn_clean.axiom",
+        "function": "certi_rtn_hsum5_lower",
+        "rule_id": "A13_INTERVAL_SOUNDNESS",
+        "verdict": "VERIFIED_UNSAT"
+      },
+      {
+        "file": "C:\\Users\\Houssem\\Documents\\research\\axiom-science\\wave5b_certitesseract\\axiom_specs\\a13_certitesseract_rtn_clean.axiom",
+        "function": "certi_rtn_incr_update_lower",
+        "rule_id": "A13_INTERVAL_SOUNDNESS",
+        "verdict": "VERIFIED_UNSAT"
+      },
+      {
+        "file": "C:\\Users\\Houssem\\Documents\\research\\axiom-science\\wave5b_certitesseract\\axiom_specs\\a13_certitesseract_rtn_clean.axiom",
+        "function": "certi_rtn_fscore_lower",
+        "rule_id": "A13_INTERVAL_SOUNDNESS",
+        "verdict": "VERIFIED_UNSAT"
+      },
+      {
+        "file": "C:\\Users\\Houssem\\Documents\\research\\axiom-science\\wave5b_certitesseract\\axiom_specs\\a13_certitesseract_rtn_clean.axiom",
+        "function": "certi_rtp_goal_cost_upper",
+        "rule_id": "A13_INTERVAL_SOUNDNESS",
+        "verdict": "VERIFIED_UNSAT"
+      }
+    ],
+    "findings": [],
+    "skipped_functions": []
+  }
+}

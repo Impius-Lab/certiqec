@@ -1,0 +1,27 @@
+mod lets3_gross_cycle_wraparound_relay
+
+/// LETS-3 (6, 0) Gross-code girth-6 cycle under upstream `trmue/relay` `i8` release mode.
+/// All 6 VNs have identical positive prior = 46 (p=0.003, S=8, max_val=63), zero syndrome,
+/// and degree 3 inside the Gross-code subgraph: sum = 46 + 46 + 46 + 46 = 184 -> wraps in i8
+/// to -72 -> clamped to -63, flipping all 6 VNs to spurious error bit 1!
+machine Lets3RelayWraparoundTrap {
+  state {
+    msg_i8: i8,
+    spurious_flips: u64
+  }
+  init() {
+    msg_i8 = 46;
+    spurious_flips = 0
+  }
+  action relay_vnu_step()
+    ens spurious_flips <= 6 {
+    // Upstream min_sum.rs:552 unbounded i8 += before bound_magnitudes()
+    let acc1: i8 = msg_i8 + msg_i8;
+    let acc2: i8 = acc1 + msg_i8;
+    let acc3: i8 = acc2 + msg_i8;
+    let clamped: i8 = if acc3 < -63 then { -63 } else { if acc3 > 63 then { 63 } else { acc3 } };
+    msg_i8 = clamped;
+    spurious_flips = if clamped <= 0 then { 6 } else { 0 }
+  }
+  inv zero_spurious_flips { spurious_flips == 0 }
+}

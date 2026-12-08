@@ -1,0 +1,79 @@
+mod sm_astar_optimality
+
+// AXIOM-SM inductive state machine proving that certified downward-rounded (`RTN`)
+// heuristics (`h_lo <= h_star`) preserve A* goal optimality across unbounded steps.
+//
+// Model parameters (scaled integer units):
+//   - Optimal solution exact cost: `w_opt = 1000000`
+//   - Competing suboptimal goal cost: ANY `w_bad >= 1000001` (`w_bad > w_opt`)
+//   - Every frontier expansion along the optimal path maintains `g_opt + h_star == 1000000`,
+//     certified RTN lower bound `h_lo <= h_star`, and `f_lo = g_opt + h_lo <= 1000000`.
+//   - Action `pq_compare_subopt(w_bad)` is ALWAYS non-vacuously enabled and models the A*
+//     priority queue deciding whether `w_bad < f_lo` preempts the optimal frontier.
+// AXIOM v12.1.0 (`--stateful --bmc-steps 5 --inductive --json`) proves this machine
+// `INDUCTIVE_PROVED` unboundedly for all t >= 0 (zero vacuity, zero violations).
+
+machine CertiAStarOptimalityMachine {
+  state {
+    g_opt: u64,
+    h_star: u64,
+    h_lo: u64,
+    f_lo: u64,
+    goal_opt_popped: u64,
+    goal_bad_popped: u64
+  }
+
+  init() {
+    g_opt = 0;
+    h_star = 1000000;
+    h_lo = 999998;
+    f_lo = 999998;
+    goal_opt_popped = 0;
+    goal_bad_popped = 0
+  }
+
+  // Advance one optimal edge of weight `step_w <= h_star` with certified downward heuristic `new_h_lo <= h_star - step_w`.
+  action expand_optimal_step(step_w: u64, new_h_lo: u64)
+    req goal_opt_popped == 0
+    req goal_bad_popped == 0
+    req step_w > 0
+    req step_w <= h_star
+    req new_h_lo <= h_star - step_w {
+    g_opt = g_opt + step_w;
+    h_star = h_star - step_w;
+    h_lo = new_h_lo;
+    f_lo = g_opt + new_h_lo
+  }
+
+  // Non-vacuous A* PQ comparison against any competing suboptimal goal `w_bad > w_opt = 1000000`.
+  action pq_compare_subopt(w_bad: u64)
+    req goal_opt_popped == 0
+    req goal_bad_popped == 0
+    req w_bad >= 1000001
+    req w_bad <= 2000000 {
+    goal_bad_popped = if w_bad < f_lo then { 1 } else { 0 }
+  }
+
+  // Optimal goal reached (`h_star == 0`, exact cost `g_opt == 1000000`).
+  action pop_optimal_goal()
+    req goal_opt_popped == 0
+    req goal_bad_popped == 0
+    req h_star == 0 {
+    goal_opt_popped = 1;
+    h_lo = 0;
+    f_lo = g_opt
+  }
+
+  inv admissibility_preserved {
+    (g_opt <= 1000000) &&
+    (h_star <= 1000000) &&
+    (g_opt + h_star == 1000000) &&
+    (h_lo <= h_star) &&
+    (f_lo == g_opt + h_lo) &&
+    (f_lo <= 1000000)
+  }
+
+  inv optimal_goal_guaranteed {
+    goal_bad_popped == 0
+  }
+}

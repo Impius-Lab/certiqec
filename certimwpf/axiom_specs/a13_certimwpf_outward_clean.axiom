@@ -1,0 +1,52 @@
+mod a13_certimwpf_outward_clean
+
+// Certified outward-rounded IEEE-754 f64 + exact integer ceiling arithmetic for
+// `CertiMWPF` dual-feasibility verification & certified lower-bound emission.
+// AXIOM v12.0.1 A13-v2 (`--mode interval-soundness`) proves EVERY function CLEAN
+// (`VERIFIED_UNSAT`, `violations_found == 0`).
+
+fn certimwpf_dual_sum_upper(y0: f64, y1: f64, y2: f64) -> f64 with [pure] {
+  let raw = (y0 + y1) + y2;
+  let eps = 0.000000000000001;
+  raw * (1.0 + eps)
+}
+
+fn certimwpf_dual_obj_lower(y0: f64, y1: f64, y2: f64) -> f64 with [pure] {
+  let raw = (y0 + y1) + y2;
+  let eps = 0.000000000000001;
+  raw * (1.0 - eps)
+}
+
+fn certimwpf_edge_slack_lower(weight: f64, y0: f64, y1: f64) -> f64 with [pure]
+  req weight >= 0.0
+  req y0 >= 0.0
+  req y1 >= 0.0 {
+  let eps = 0.000000000000001;
+  let eta = 1.0e-300;
+  let growth_hi = (y0 + y1) * (1.0 + eps) + eta;
+  let raw = weight - growth_hi;
+  if raw >= 0.0 then { raw * (1.0 - eps) - eta } else { raw * (1.0 + eps) - eta }
+}
+
+fn certimwpf_grow_step_lower(slack: f64, rate: f64) -> f64 with [div]
+  req slack >= 0.0
+  req rate > 0.0 {
+  let raw = slack / rate;
+  let eps = 0.000000000000001;
+  raw * (1.0 - eps)
+}
+
+fn certimwpf_scale_ratio_upper(edge_sum: f64, edge_weight: f64) -> f64 with [div]
+  req edge_sum >= 0.0
+  req edge_weight > 0.0 {
+  let raw = edge_sum / edge_weight;
+  let eps = 0.000000000000001;
+  raw * (1.0 + eps)
+}
+
+fn certimwpf_u128_ceil_upper(num: u128, den: u128) -> u128 with [div]
+  req den > 0
+  req num <= 1000000000000000000
+  req den <= 1000000000000000000 {
+  (num + den - 1) / den
+}

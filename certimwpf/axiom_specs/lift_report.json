@@ -1,0 +1,79 @@
+{
+  "server_version": "12.0.1",
+  "parse_verified": true,
+  "lift_raw_keys": [
+    "axiom_source",
+    "lifted_functions",
+    "lifted_machines",
+    "lifted_structs",
+    "ok",
+    "parse_verified",
+    "preserved_int_widths",
+    "unsupported"
+  ],
+  "lifted_functions": [
+    "certimwpf_notify_grown_u128",
+    "fusion_blossom_edge_total_growth_i32",
+    "fusion_blossom_notify_grown_i32",
+    "fusion_blossom_remaining_length_i32",
+    "mwpf_dual_edge_growth_update",
+    "mwpf_ordered_float_fuzzy_cmp",
+    "mwpf_ordered_float_fuzzy_eq"
+  ],
+  "lifted_machines": [
+    "CertiDualTracker"
+  ],
+  "unsupported": [],
+  "z3_witness_fusion_blossom_i32_overflow": {
+    "all_unsat": false,
+    "cache_hit": false,
+    "cache_key_hex": "4d25c38f8c2507b10925d3f577edf57b5ff18756c603bb3f961a09e3b3825550",
+    "function": "probe_fusion_blossom_i32_monotone",
+    "obligations": [
+      {
+        "blake3_digest": "0f34c8dae4e3d99df78af3019bf26b64b92a98ce810bcdd484fa9dd0846802fe",
+        "clause_description": "ensures clause #0",
+        "clause_index": 0,
+        "counterexample_inputs": {
+          "length": 1859110949,
+          "sum_dual_variables": 1268039679,
+          "sum_grow_speed": 897689683
+        },
+        "elapsed_ms": 17,
+        "index": 0,
+        "logic": "QF_BV",
+        "obligation_name": "probe_fusion_blossom_i32_monotone_ensures_0",
+        "smtlib2_bytes": 346,
+        "verdict": "SAT"
+      }
+    ],
+    "obligations_count": 1,
+    "ok": true
+  },
+  "z3_witness_mwpf_non_transitive_eq": {
+    "all_unsat": false,
+    "cache_hit": false,
+    "cache_key_hex": "07984a16f651aeb3b61095e64ea2cea4adf2c5363db6be0e65450326c13b9905",
+    "function": "probe_mwpf_eq_transitive",
+    "obligations": [
+      {
+        "blake3_digest": "2f1a8328376cf87619bae6543d9edf1e031ab4d9d1c826fb90d088b561ac9a72",
+        "clause_description": "ensures clause #0",
+        "clause_index": 0,
+        "counterexample_inputs": {
+          "a": 10,
+          "b": 6,
+          "c": 0
+        },
+        "elapsed_ms": 4,
+        "index": 0,
+        "logic": "QF_BV",
+        "obligation_name": "probe_mwpf_eq_transitive_ensures_0",
+        "smtlib2_bytes": 992,
+        "verdict": "SAT"
+      }
+    ],
+    "obligations_count": 1,
+    "ok": true
+  }
+}

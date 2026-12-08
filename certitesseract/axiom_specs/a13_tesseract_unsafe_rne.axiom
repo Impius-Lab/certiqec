@@ -1,0 +1,47 @@
+mod a13_tesseract_unsafe_rne
+
+// Uncertified round-to-nearest-even (RNE) IEEE-754 f64 arithmetic matching unmodified
+// Google Quantum AI `quantumlib/tesseract-decoder` (`src/tesseract.cc:140-166, 538-541, 677-713`).
+// AXIOM v12.1.0 A13-v2 (`--mode interval-soundness`) MUST flag EVERY function below
+// with Z3 QF_FP-verified findings (`VIOLATIONS_FOUND`, exit code 1).
+
+fn tesseract_rne_detcost_lower(w: f64, k: f64) -> f64 with [div]
+  req w >= 0.0
+  req k >= 1.0 {
+  w / k
+}
+
+fn tesseract_rne_hsum3_lower(c0: f64, c1: f64, c2: f64) -> f64 with [pure]
+  req c0 >= 0.0
+  req c1 >= 0.0
+  req c2 >= 0.0 {
+  (c0 + c1) + c2
+}
+
+fn tesseract_rne_hsum5_lower(c0: f64, c1: f64, c2: f64, c3: f64, c4: f64) -> f64 with [pure]
+  req c0 >= 0.0
+  req c1 >= 0.0
+  req c2 >= 0.0
+  req c3 >= 0.0
+  req c4 >= 0.0 {
+  (((c0 + c1) + c2) + c3) + c4
+}
+
+fn tesseract_rne_incr_update_lower(h_prev: f64, old_dc: f64, new_dc: f64) -> f64 with [pure]
+  req h_prev >= 0.0
+  req old_dc >= 0.0
+  req new_dc >= 0.0 {
+  (h_prev - old_dc) + new_dc
+}
+
+fn tesseract_rne_fscore_lower(g_cost: f64, h_cost: f64) -> f64 with [pure]
+  req g_cost >= 0.0
+  req h_cost >= 0.0 {
+  g_cost + h_cost
+}
+
+fn tesseract_rne_goal_cost_upper(g0: f64, g1: f64) -> f64 with [pure]
+  req g0 >= 0.0
+  req g1 >= 0.0 {
+  g0 + g1
+}

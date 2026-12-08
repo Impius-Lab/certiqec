@@ -1,0 +1,48 @@
+mod relay_bp_v030_lifted
+
+fn bound_value_magnitude_i8(value: i8, max_val: i8) -> i8 with [pure]
+{
+  if (value < (-max_val)) then { (-max_val) } else { if (value > max_val) then { max_val } else { value } }
+}
+
+fn cnu_abs_i8(msg: i8) -> i8 with [pure]
+{
+  if (msg < 0) then { (-msg) } else { msg }
+}
+
+fn cnu_scale_min_i8(alpha_scaled: i8, min_msg: i8, scale_val: i8) -> i8 with [div]
+{
+  let prod: i8 = (alpha_scaled * min_msg);
+  (prod / scale_val)
+}
+
+fn compute_variable_prior_relay_i16(log_prior: i16, posterior: i16, memory_strength: i16, scaled_one: i16) -> i16 with [div]
+{
+  let prior_component: i16 = ((log_prior / scaled_one) * (scaled_one - memory_strength));
+  let posterior_component: i16 = ((posterior / scaled_one) * memory_strength);
+  (prior_component + posterior_component)
+}
+
+fn gamma_single_scale_trunc_i16(gamma_num_pct: i16, scale: i16) -> i16 with [div]
+{
+  ((gamma_num_pct * scale) / 100)
+}
+
+fn hard_decision_relay_i16(posterior: i16) -> u8 with [pure]
+{
+  if (posterior <= 0) then { 1 } else { 0 }
+}
+
+fn set_fixed_max_val_i32(int_bits: i32) -> i32 with [pure]
+{
+  (1 << (int_bits - 1))
+}
+
+fn vnu_deg3_accum_i8(prior: i8, c0: i8, c1: i8, c2: i8, max_val: i8) -> i8 with [pure]
+{
+  let mut acc: i8 = prior;
+  acc = (acc + c0);
+  acc = (acc + c1);
+  acc = (acc + c2);
+  if (acc < (-max_val)) then { (-max_val) } else { if (acc > max_val) then { max_val } else { acc } }
+}

@@ -1,0 +1,23 @@
+[package]
+name = "repro_mwpf_bugs"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+mwpf = { git = "https://github.com/yuewuo/mwpf", rev = "f62ee179faa83a34372fd1f2fe9c450f1edd2eaa", default-features = false, features = ["f64_weight"] }
+fusion-blossom = { git = "https://github.com/yuewuo/fusion-blossom", rev = "fa690600e4db8462ccb2a50a032efbf2fa5f66d0", default-features = false, features = ["i32_weight"] }
+num-bigint = "0.4.5"
+num-rational = "0.4.1"
+num-traits = "0.2.15"
+priority-queue = "2.1.2"
+serde_json = "1.0.138"
+
+[profile.dev]
+debug = 0
+
+[profile.test]
+debug = 0
+
+[profile.release]
+debug = 0

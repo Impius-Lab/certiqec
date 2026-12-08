@@ -1,0 +1,117 @@
+mod vnu_deg6_saturating
+
+fn clamp_63(x: i64) -> i64 with [pure] {
+  if x < -63 then { -63 } else { if x > 63 then { 63 } else { x } }
+}
+
+fn sat_add_63(a: i64, b: i64) -> i64 with [pure] {
+  clamp_63(a + b)
+}
+
+/// Pairwise-saturating degree-6 VNU (Gross code [[144,12,12]] / [[72,12,6]]).
+/// Cures trmue/relay Defect (a): every pairwise addition saturates immediately to [-63, 63],
+/// guaranteeing zero signed overflow / wraparound and strict sign preservation.
+fn vnu_deg6_pairwise_sat(
+  prior: i64,
+  c0: i64,
+  c1: i64,
+  c2: i64,
+  c3: i64,
+  c4: i64,
+  c5: i64
+) -> i64 with [pure]
+  req prior >= -63 && prior <= 63
+  req c0 >= -63 && c0 <= 63 && c1 >= -63 && c1 <= 63 && c2 >= -63 && c2 <= 63
+  req c3 >= -63 && c3 <= 63 && c4 >= -63 && c4 <= 63 && c5 >= -63 && c5 <= 63
+  ens ret >= -63 && ret <= 63
+  ens (prior < 0 || c0 < 0 || c1 < 0 || c2 < 0 || c3 < 0 || c4 < 0 || c5 < 0 || ret >= 0)
+  ens (prior > 0 || c0 > 0 || c1 > 0 || c2 > 0 || c3 > 0 || c4 > 0 || c5 > 0 || ret <= 0)
+  ens ret == sat_add_63(sat_add_63(sat_add_63(prior, c0), sat_add_63(c1, c2)), sat_add_63(sat_add_63(c3, c4), c5)) {
+  let s0: i64 = sat_add_63(prior, c0);
+  let s1: i64 = sat_add_63(c1, c2);
+  let s2: i64 = sat_add_63(c3, c4);
+  let l0: i64 = sat_add_63(s0, s1);
+  let r0: i64 = sat_add_63(s2, c5);
+  sat_add_63(l0, r0)
+}
+
+/// Exact-accumulating saturating degree-6 VNU (10-bit exact sum, symmetric [-63, 63] clamp).
+/// Computes either full posterior (exclude_idx == 6) or extrinsic V2C message (exclude_idx in 0..=5).
+/// Zero intermediate saturation distortion, order-independent, exact 0-error in [-63, 63].
+fn vnu_deg6_exact_sat(
+  prior: i64,
+  c0: i64,
+  c1: i64,
+  c2: i64,
+  c3: i64,
+  c4: i64,
+  c5: i64,
+  exclude_idx: i64
+) -> i64 with [pure]
+  req prior >= -63 && prior <= 63
+  req c0 >= -63 && c0 <= 63 && c1 >= -63 && c1 <= 63 && c2 >= -63 && c2 <= 63
+  req c3 >= -63 && c3 <= 63 && c4 >= -63 && c4 <= 63 && c5 >= -63 && c5 <= 63
+  req exclude_idx >= 0 && exclude_idx <= 6
+  ens ret >= -63 && ret <= 63
+  ens ret == clamp_63(
+    prior
+    + (if exclude_idx == 0 then { 0 } else { c0 })
+    + (if exclude_idx == 1 then { 0 } else { c1 })
+    + (if exclude_idx == 2 then { 0 } else { c2 })
+    + (if exclude_idx == 3 then { 0 } else { c3 })
+    + (if exclude_idx == 4 then { 0 } else { c4 })
+    + (if exclude_idx == 5 then { 0 } else { c5 })
+  )
+  ens (prior < 0 || c0 < 0 || c1 < 0 || c2 < 0 || c3 < 0 || c4 < 0 || c5 < 0 || ret >= 0)
+  ens (prior > 0 || c0 > 0 || c1 > 0 || c2 > 0 || c3 > 0 || c4 > 0 || c5 > 0 || ret <= 0) {
+  let e0: i64 = if exclude_idx == 0 then { 0 } else { c0 };
+  let e1: i64 = if exclude_idx == 1 then { 0 } else { c1 };
+  let e2: i64 = if exclude_idx == 2 then { 0 } else { c2 };
+  let e3: i64 = if exclude_idx == 3 then { 0 } else { c3 };
+  let e4: i64 = if exclude_idx == 4 then { 0 } else { c4 };
+  let e5: i64 = if exclude_idx == 5 then { 0 } else { c5 };
+  let total: i64 = prior + e0 + e1 + e2 + e3 + e4 + e5;
+  clamp_63(total)
+}
+
+/// Formal BV-LRAT Saturation Monotonicity Theorem for pairwise-saturating deg-6 VNU.
+fn vnu_deg6_pairwise_monotone_thm(
+  prior: i64,
+  c0_lo: i64,
+  c0_hi: i64,
+  c1: i64,
+  c2: i64,
+  c3: i64,
+  c4: i64,
+  c5: i64
+) -> i64 with [pure]
+  req prior >= -63 && prior <= 63
+  req c0_lo >= -63 && c0_lo <= 63 && c0_hi >= c0_lo && c0_hi <= 63
+  req c1 >= -63 && c1 <= 63 && c2 >= -63 && c2 <= 63
+  req c3 >= -63 && c3 <= 63 && c4 >= -63 && c4 <= 63 && c5 >= -63 && c5 <= 63
+  ens ret == 1 {
+  let p_lo: i64 = sat_add_63(sat_add_63(sat_add_63(prior, c0_lo), sat_add_63(c1, c2)), sat_add_63(sat_add_63(c3, c4), c5));
+  let p_hi: i64 = sat_add_63(sat_add_63(sat_add_63(prior, c0_hi), sat_add_63(c1, c2)), sat_add_63(sat_add_63(c3, c4), c5));
+  if p_lo <= p_hi then { 1 } else { 0 }
+}
+
+/// Formal BV-LRAT Saturation Monotonicity Theorem for exact-accumulating deg-6 VNU.
+fn vnu_deg6_exact_monotone_thm(
+  prior: i64,
+  c0_lo: i64,
+  c0_hi: i64,
+  c1: i64,
+  c2: i64,
+  c3: i64,
+  c4: i64,
+  c5: i64
+) -> i64 with [pure]
+  req prior >= -63 && prior <= 63
+  req c0_lo >= -63 && c0_lo <= 63 && c0_hi >= c0_lo && c0_hi <= 63
+  req c1 >= -63 && c1 <= 63 && c2 >= -63 && c2 <= 63
+  req c3 >= -63 && c3 <= 63 && c4 >= -63 && c4 <= 63 && c5 >= -63 && c5 <= 63
+  ens ret == 1 {
+  let e_lo: i64 = clamp_63(prior + c0_lo + c1 + c2 + c3 + c4 + c5);
+  let e_hi: i64 = clamp_63(prior + c0_hi + c1 + c2 + c3 + c4 + c5);
+  if e_lo <= e_hi then { 1 } else { 0 }
+}

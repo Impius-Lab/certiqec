@@ -1,0 +1,24 @@
+mod lets3_gross_cycle_certified_safe
+
+/// Same LETS-3 (6, 0) Gross-code girth-6 cycle under certified `int6.S.M` pairwise-saturating VNU.
+/// Proved UNBOUNDEDLY INDUCTIVELY SAFE (`inductive_proved: true`): zero spurious flips for all t >= 0!
+machine Lets3CertifiedSatSafe {
+  state {
+    msg: i64,
+    spurious_flips: u64
+  }
+  init() {
+    msg = 46;
+    spurious_flips = 0
+  }
+  action certified_vnu_step()
+    req msg >= 1 && msg <= 63
+    ens spurious_flips == 0 {
+    let s1: i64 = if msg + msg > 63 then { 63 } else { msg + msg };
+    let s2: i64 = if s1 + msg > 63 then { 63 } else { s1 + msg };
+    let s3: i64 = if s2 + msg > 63 then { 63 } else { s2 + msg };
+    msg = s3;
+    spurious_flips = if s3 < 0 then { 6 } else { 0 }
+  }
+  inv zero_spurious_flips { spurious_flips == 0 && msg >= 1 && msg <= 63 }
+}

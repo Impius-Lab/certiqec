@@ -1,0 +1,325 @@
+{
+  "benchmarks": {
+    "bb_72_12_6_css_stim": {
+      "code": "[[72,12,6]] Bivariate Bicycle CSS (6,6)-regular",
+      "noise": "Stim heterogeneous X-noise (p_hook=0.075 on L-block, p_data=0.025 on R-block)",
+      "shots": 2000,
+      "decoders": [
+        {
+          "decoder": "relay_bp_v030_i8_release",
+          "shots": 2000,
+          "converged": 818,
+          "conv_rate": 0.409,
+          "logical_errors": 1193,
+          "ler": 0.5965,
+          "iter_mean": 24.65,
+          "iter_p50": 40,
+          "iter_p99": 40,
+          "iter_p999": 40,
+          "iter_max": 40,
+          "wall_ms": 8.14
+        },
+        {
+          "decoder": "relay_bp_v030_int_s4",
+          "shots": 2000,
+          "converged": 2000,
+          "conv_rate": 1.0,
+          "logical_errors": 300,
+          "ler": 0.15,
+          "iter_mean": 7.66,
+          "iter_p50": 2,
+          "iter_p99": 79,
+          "iter_p999": 159,
+          "iter_max": 202,
+          "wall_ms": 2.92
+        },
+        {
+          "decoder": "int4_2_8_naive",
+          "shots": 2000,
+          "converged": 2000,
+          "conv_rate": 1.0,
+          "logical_errors": 351,
+          "ler": 0.1755,
+          "iter_mean": 12.0,
+          "iter_p50": 3,
+          "iter_p99": 116,
+          "iter_p999": 204,
+          "iter_max": 265,
+          "wall_ms": 3.58
+        },
+        {
+          "decoder": "certiqec_int6_sm_relay",
+          "shots": 2000,
+          "converged": 2000,
+          "conv_rate": 1.0,
+          "logical_errors": 313,
+          "ler": 0.1565,
+          "iter_mean": 4.99,
+          "iter_p50": 2,
+          "iter_p99": 50,
+          "iter_p999": 82,
+          "iter_max": 110,
+          "wall_ms": 2.09
+        },
+        {
+          "decoder": "certiqec_ftfm_1bit",
+          "shots": 2000,
+          "converged": 452,
+          "conv_rate": 0.226,
+          "logical_errors": 1551,
+          "ler": 0.7755,
+          "iter_mean": 498.61,
+          "iter_p50": 640,
+          "iter_p99": 640,
+          "iter_p999": 640,
+          "iter_max": 640,
+          "wall_ms": 63.12
+        },
+        {
+          "decoder": "relay_bp_v030_f64_ref",
+          "shots": 2000,
+          "converged": 2000,
+          "conv_rate": 1.0,
+          "logical_errors": 307,
+          "ler": 0.1535,
+          "iter_mean": 5.01,
+          "iter_p50": 2,
+          "iter_p99": 53,
+          "iter_p999": 76,
+          "iter_max": 79,
+          "wall_ms": 2.69
+        }
+      ],
+      "certiqec_vs_relay_i8": {
+        "ler_reduction_pct": 73.76,
+        "iter_p999_reduction_pct": -105.0,
+        "iter_mean_reduction_pct": 79.76
+      },
+      "certiqec_vs_relay_int_s4": {
+        "ler_reduction_pct": -4.33,
+        "iter_p999_reduction_pct": 48.43,
+        "iter_mean_reduction_pct": 34.86
+      },
+      "certiqec_vs_int4_naive": {
+        "ler_reduction_pct": 10.83,
+        "iter_p999_reduction_pct": 59.8,
+        "iter_mean_reduction_pct": 58.42
+      }
+    },
+    "gross_144_12_12_css_stim": {
+      "code": "[[144,12,12]] IBM Gross Code CSS (6,6)-regular",
+      "noise": "Stim heterogeneous X-noise (p_hook=0.075 on L-block, p_data=0.025 on R-block)",
+      "shots": 2000,
+      "decoders": [
+        {
+          "decoder": "relay_bp_v030_i8_release",
+          "shots": 2000,
+          "converged": 248,
+          "conv_rate": 0.124,
+          "logical_errors": 1752,
+          "ler": 0.876,
+          "iter_mean": 43.93,
+          "iter_p50": 50,
+          "iter_p99": 50,
+          "iter_p999": 50,
+          "iter_max": 50,
+          "wall_ms": 19.55
+        },
+        {
+          "decoder": "relay_bp_v030_int_s4",
+          "shots": 2000,
+          "converged": 1998,
+          "conv_rate": 0.999,
+          "logical_errors": 121,
+          "ler": 0.0605,
+          "iter_mean": 12.63,
+          "iter_p50": 4,
+          "iter_p99": 210,
+          "iter_p999": 806,
+          "iter_max": 1450,
+          "wall_ms": 12.82
+        },
+        {
+          "decoder": "int4_2_8_naive",
+          "shots": 2000,
+          "converged": 1981,
+          "conv_rate": 0.9905,
+          "logical_errors": 165,
+          "ler": 0.0825,
+          "iter_mean": 39.32,
+          "iter_p50": 6,
+          "iter_p99": 1062,
+          "iter_p999": 1450,
+          "iter_max": 1450,
+          "wall_ms": 26.12
+        },
+        {
+          "decoder": "certiqec_int6_sm_relay",
+          "shots": 2000,
+          "converged": 1997,
+          "conv_rate": 0.9985,
+          "logical_errors": 127,
+          "ler": 0.0635,
+          "iter_mean": 9.89,
+          "iter_p50": 3,
+          "iter_p99": 141,
+          "iter_p999": 1450,
+          "iter_max": 1450,
+          "wall_ms": 10.4
+        },
+        {
+          "decoder": "certiqec_ftfm_1bit",
+          "shots": 2000,
+          "converged": 70,
+          "conv_rate": 0.035,
+          "logical_errors": 1930,
+          "ler": 0.965,
+          "iter_mean": 1399.77,
+          "iter_p50": 1450,
+          "iter_p99": 1450,
+          "iter_p999": 1450,
+          "iter_max": 1450,
+          "wall_ms": 343.37
+        },
+        {
+          "decoder": "relay_bp_v030_f64_ref",
+          "shots": 2000,
+          "converged": 2000,
+          "conv_rate": 1.0,
+          "logical_errors": 125,
+          "ler": 0.0625,
+          "iter_mean": 6.77,
+          "iter_p50": 3,
+          "iter_p99": 106,
+          "iter_p999": 340,
+          "iter_max": 386,
+          "wall_ms": 6.56
+        }
+      ],
+      "certiqec_vs_relay_i8": {
+        "ler_reduction_pct": 92.75,
+        "iter_p999_reduction_pct": -2800.0,
+        "iter_mean_reduction_pct": 77.49
+      },
+      "certiqec_vs_relay_int_s4": {
+        "ler_reduction_pct": -4.96,
+        "iter_p999_reduction_pct": -79.9,
+        "iter_mean_reduction_pct": 21.69
+      },
+      "certiqec_vs_int4_naive": {
+        "ler_reduction_pct": 23.03,
+        "iter_p999_reduction_pct": 0.0,
+        "iter_mean_reduction_pct": 74.85
+      }
+    },
+    "bb_72_12_6_circuit_level_dem": {
+      "code": "[[72,12,6]] IBM Circuit-Level Memory-Z DEM (d=6, rounds=6, p=0.004)",
+      "source_circuit": "circuit=bicycle_bivariate_72_12_6_memory_Z,distance=6,rounds=6,error_rate=0.004,noise_model=uniform_circuit,basis=CX,A=x^3+y+y^2,B=y^3+x+x^2.stim",
+      "detectors": 432,
+      "observables": 12,
+      "merged_dem_faults": 16164,
+      "shots": 1000,
+      "decoders": [
+        {
+          "decoder": "relay_bp_v030_i8_release",
+          "shots": 1000,
+          "converged": 0,
+          "conv_rate": 0.0,
+          "logical_errors": 1000,
+          "ler": 1.0,
+          "iter_mean": 40.0,
+          "iter_p50": 40,
+          "iter_p99": 40,
+          "iter_p999": 40,
+          "iter_max": 40,
+          "wall_ms": 1148.21
+        },
+        {
+          "decoder": "relay_bp_v030_int_s4",
+          "shots": 1000,
+          "converged": 945,
+          "conv_rate": 0.945,
+          "logical_errors": 78,
+          "ler": 0.078,
+          "iter_mean": 156.61,
+          "iter_p50": 88,
+          "iter_p99": 640,
+          "iter_p999": 640,
+          "iter_max": 640,
+          "wall_ms": 11121.19
+        },
+        {
+          "decoder": "int4_2_8_naive",
+          "shots": 1000,
+          "converged": 93,
+          "conv_rate": 0.093,
+          "logical_errors": 910,
+          "ler": 0.91,
+          "iter_mean": 607.43,
+          "iter_p50": 640,
+          "iter_p99": 640,
+          "iter_p999": 640,
+          "iter_max": 640,
+          "wall_ms": 30849.85
+        },
+        {
+          "decoder": "certiqec_int6_sm_relay",
+          "shots": 1000,
+          "converged": 950,
+          "conv_rate": 0.95,
+          "logical_errors": 73,
+          "ler": 0.073,
+          "iter_mean": 135.85,
+          "iter_p50": 69,
+          "iter_p99": 640,
+          "iter_p999": 640,
+          "iter_max": 640,
+          "wall_ms": 7123.75
+        },
+        {
+          "decoder": "relay_bp_v030_f64_ref",
+          "shots": 1000,
+          "converged": 971,
+          "conv_rate": 0.971,
+          "logical_errors": 49,
+          "ler": 0.049,
+          "iter_mean": 98.81,
+          "iter_p50": 58,
+          "iter_p99": 640,
+          "iter_p999": 640,
+          "iter_max": 640,
+          "wall_ms": 6636.25
+        }
+      ],
+      "certiqec_vs_relay_i8": {
+        "ler_reduction_pct": 92.7,
+        "iter_p999_reduction_pct": -1500.0,
+        "iter_mean_reduction_pct": -239.62
+      },
+      "certiqec_vs_relay_int_s4": {
+        "ler_reduction_pct": 6.41,
+        "iter_p999_reduction_pct": 0.0,
+        "iter_mean_reduction_pct": 13.26
+      },
+      "certiqec_vs_int4_naive": {
+        "ler_reduction_pct": 91.98,
+        "iter_p999_reduction_pct": 0.0,
+        "iter_mean_reduction_pct": 77.64
+      }
+    }
+  },
+  "gross_code_gpu_ptx_iter": {
+    "gpu_device": "NVIDIA GeForce RTX 3060",
+    "code": "[[144,12,12]] Gross Code",
+    "parallel_shots": 512,
+    "cnu_ops_per_iter": 221184,
+    "vnu_ops_per_iter": 73728,
+    "cnu_kernel_us": 56.63,
+    "dmem_kernel_us": 8.11,
+    "vnu_kernel_us": 19.02,
+    "hd_kernel_us": 7.11,
+    "total_iter_us_batch": 90.87,
+    "amortized_us_per_shot_iter": 0.1775,
+    "gross_code_gpu_vs_ref_diffs": 0
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "aggregate_receipt_blake3_hex": "5565217c7b039ecefbd18c0bef33daacbd9bbd64d5ac5890d9f8ab584f02b55f",
+  "binwire_fn_hash_hex": "372655f26336c1431f925e0938c794b804395cf7224fa7324cc2548a9f07030d",
+  "certification_level": "Tier3BvLratZeroTrust",
+  "fn_name": "vnu_deg6_pairwise_sat",
+  "function": "vnu_deg6_pairwise_sat",
+  "obligations_certified": 4,
+  "receipt_blake3_hex": "5565217c7b039ecefbd18c0bef33daacbd9bbd64d5ac5890d9f8ab584f02b55f",
+  "receipts": [
+    {
+      "binwire_fn_hash_hex": "372655f26336c1431f925e0938c794b804395cf7224fa7324cc2548a9f07030d",
+      "clauses_added": 1609,
+      "cnf_hash_hex": "e9810be357a58907080f4243c07829a92b49d11177e9b7af89c6e1f94b302103",
+      "fn_name": "vnu_deg6_pairwise_sat::vnu_deg6_pairwise_sat_ensures_0",
+      "lrat_hash_hex": "47ad6cdf3880d4a0be895af7885b836c6bc9fe23085cbf32192252bcf3d8b7ad",
+      "num_orig_clauses": 22401,
+      "num_vars": 7916,
+      "rat_steps": 0,
+      "receipt_blake3_hex": "ed73434d64e23f2ccfaf6ba4a43635898e2d92c05c7ca5e62041a86f10f58757",
+      "rup_steps": 1609,
+      "vc_hash_hex": "b65783906ab64dceac89d207da60554f18d8052aee6cd904f62aed5b33d166cf"
+    },
+    {
+      "binwire_fn_hash_hex": "372655f26336c1431f925e0938c794b804395cf7224fa7324cc2548a9f07030d",
+      "clauses_added": 6475,
+      "cnf_hash_hex": "1b0bd6c2e549f05a48e2e61c74577390c2fb89cc8006317305ee14555f661df1",
+      "fn_name": "vnu_deg6_pairwise_sat::vnu_deg6_pairwise_sat_ensures_1",
+      "lrat_hash_hex": "41e7e76ef264ded8971b0a12d9a1416ab24ce4dd0b21f4d33c71ac8407d0793f",
+      "num_orig_clauses": 21709,
+      "num_vars": 7683,
+      "rat_steps": 0,
+      "receipt_blake3_hex": "bfe48dde0251e3e0cb38e3b343a6bbc4767c600bcede8a733cb05e93e1cbc8aa",
+      "rup_steps": 6475,
+      "vc_hash_hex": "4bfdc4cbcbd4b2b4468f61e06a0496599a9e949d73218be009eb8058f229d277"
+    },
+    {
+      "binwire_fn_hash_hex": "372655f26336c1431f925e0938c794b804395cf7224fa7324cc2548a9f07030d",
+      "clauses_added": 4564,
+      "cnf_hash_hex": "520d078f2168ad3d796b1b2b2b2fb4b481e7856ebc0fe3cb6cdcf019dc77e766",
+      "fn_name": "vnu_deg6_pairwise_sat::vnu_deg6_pairwise_sat_ensures_2",
+      "lrat_hash_hex": "8d95c1121e6040d531ac89f3e4e4655f27a5b69f3d39409bee9f288cf82a1c7c",
+      "num_orig_clauses": 24604,
+      "num_vars": 8648,
+      "rat_steps": 0,
+      "receipt_blake3_hex": "b6e891f267e5ce87db91de6ad23f900595bbab34be0688e14d2a420e5cb59c5c",
+      "rup_steps": 4564,
+      "vc_hash_hex": "9123e7459fb21c063d221261dfffb47a5f5d24daccd02017f78f87170c9fce9b"
+    },
+    {
+      "binwire_fn_hash_hex": "372655f26336c1431f925e0938c794b804395cf7224fa7324cc2548a9f07030d",
+      "clauses_added": 1,
+      "cnf_hash_hex": "0c1f0365718ca091d3da29ebbe846417d818e5c3fca76ae8ef5e6bbf791841d2",
+      "fn_name": "vnu_deg6_pairwise_sat::vnu_deg6_pairwise_sat_ensures_3",
+      "lrat_hash_hex": "212b2b1366b89235ca20563a7931c9e347832703b8cf3ac3a53d087e0d3cbc37",
+      "num_orig_clauses": 2,
+      "num_vars": 1,
+      "rat_steps": 0,
+      "receipt_blake3_hex": "e70f83a76cdc60cf1c71d964c3c0ecb1e3c35f781b1d2d7b1033faf8bac12624",
+      "rup_steps": 1,
+      "vc_hash_hex": "7f14a1b41ea01875d0152930178d804ff75407d0c6894b0081d8db25791a32a9"
+    }
+  ],
+  "solver_used": "cadical_lrat",
+  "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+  "tcb_status": "VERIFIED_LRAT",
+  "tcb_verify_latency_us": 32373,
+  "total_orig_clauses": 68716,
+  "total_rat_steps": 0,
+  "total_rup_steps": 12649,
+  "total_vars": 24248
+}

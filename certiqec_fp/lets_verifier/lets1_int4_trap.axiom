@@ -1,0 +1,50 @@
+mod lets1_int4_quantization_trap
+
+/// LETS-1 (4, 0)/(4, 2) Quantization-Only Trapping Set in coarse `int4.2.8` ([-7, +7], S=4, alpha=2/4=0.50).
+/// Both hook-error prior LLR=4.82 (p=0.008) and data-error prior LLR=5.81 (p=0.003) clip to +7.
+/// Under exact same `alpha = 0.50` as `lets1_int6_converges`, all 4 VNs see symmetric clipped
+/// prior +7, locking v0_to_c == v1_to_c forever (`converged == 0`, never satisfies syndrome [1,1,1,1]).
+machine Lets1Int4Trap {
+  state {
+    v0_to_c: i64,
+    v1_to_c: i64,
+    converged: u64,
+    step: u64
+  }
+  init() {
+    v0_to_c = 7;
+    v1_to_c = 7;
+    converged = 0;
+    step = 0
+  }
+  action bp_iter()
+    ens converged == 0 {
+    let a0: i64 = if v0_to_c < 0 then { 0 - v0_to_c } else { v0_to_c };
+    let a1: i64 = if v1_to_c < 0 then { 0 - v1_to_c } else { v1_to_c };
+    let s0: i64 = if v0_to_c < 0 then { 1 } else { 0 };
+    let s1: i64 = if v1_to_c < 0 then { 1 } else { 0 };
+    // Check syndrome = 1 on all 4 cycle checks: out_sign = 1 ^ other_sign, alpha = 2/4 = 0.50
+    let m_to_0_mag: i64 = (a1 * 2) >> 2;
+    let m_to_1_mag: i64 = (a0 * 2) >> 2;
+    let m_to_0: i64 = if ((1 + s1) & 1) == 1 then { 0 - m_to_0_mag } else { m_to_0_mag };
+    let m_to_1: i64 = if ((1 + s0) & 1) == 1 then { 0 - m_to_1_mag } else { m_to_1_mag };
+
+    // Symmetric clipped prior = 7 for both v0 (hook) and v1 (data)
+    let p0_raw: i64 = 7 + m_to_0 + m_to_0;
+    let p1_raw: i64 = 7 + m_to_1 + m_to_1;
+    let p0: i64 = if p0_raw < -7 then { -7 } else { if p0_raw > 7 then { 7 } else { p0_raw } };
+    let p1: i64 = if p1_raw < -7 then { -7 } else { if p1_raw > 7 then { 7 } else { p1_raw } };
+
+    let e0_raw: i64 = 7 + m_to_0;
+    let e1_raw: i64 = 7 + m_to_1;
+    v0_to_c = if e0_raw < -7 then { -7 } else { if e0_raw > 7 then { 7 } else { e0_raw } };
+    v1_to_c = if e1_raw < -7 then { -7 } else { if e1_raw > 7 then { 7 } else { e1_raw } };
+
+    let b0: u64 = if p0 <= 0 then { 1 } else { 0 };
+    let b1: u64 = if p1 <= 0 then { 1 } else { 0 };
+    // Syndrome [1,1,1,1] requires b0 ^ b1 == 1
+    converged = if ((b0 + b1) & 1) == 1 then { 1 } else { 0 };
+    step = step + 1
+  }
+  inv permanently_trapped { converged == 0 && v0_to_c == v1_to_c }
+}

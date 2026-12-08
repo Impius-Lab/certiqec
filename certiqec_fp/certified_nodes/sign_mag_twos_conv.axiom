@@ -1,0 +1,44 @@
+mod sign_mag_twos_conv
+
+fn twos_to_sm_core(raw: i64) -> i64 with [pure] {
+  let clamped: i64 = if raw < -63 then { -63 } else { if raw > 63 then { 63 } else { raw } };
+  if clamped < 0 then { 64 + (0 - clamped) } else { clamped }
+}
+
+fn sm_to_twos_core(sm: i64) -> i64 with [pure] {
+  if sm >= 64 then { 0 - (sm - 64) } else { sm }
+}
+
+/// Safely converts arbitrary raw 8-bit two's-complement input [-128, 127] (including i8::MIN = -128!)
+/// into canonical 7-bit sign-magnitude `(sign << 6) + mag` with `mag in [0, 63]` and unique zero (`0`).
+/// Cures trmue/relay Defect (c): zero `.abs()` / `.neg()` overflow on i8::MIN!
+fn twos_to_sign_mag_safe(raw: i64) -> i64 with [pure]
+  req raw >= -128 && raw <= 127
+  ens ret >= 0 && ret <= 127
+  ens ret != 64
+  ens (raw > 0 || ret >= 65 || ret == 0)
+  ens (raw < 0 || ret <= 63)
+  ens (raw != 0 || ret == 0)
+  ens (raw < -63 || raw > 63 || (if raw < 0 then { ret == 64 + (0 - raw) } else { ret == raw }))
+  ens (raw >= -63 || ret == 127)
+  ens (raw <= 63 || ret == 63) {
+  twos_to_sm_core(raw)
+}
+
+/// Converts 7-bit sign-magnitude `sm in [0, 127]` (including redundant -0 = 64) back to
+/// symmetric two's-complement `[-63, 63]` with zero overflow.
+fn sign_mag_to_twos(sm: i64) -> i64 with [pure]
+  req sm >= 0 && sm <= 127
+  ens ret >= -63 && ret <= 63
+  ens (sm != 64 || ret == 0)
+  ens (sm >= 64 || ret == sm)
+  ens (sm < 64 || ret == 0 - (sm - 64)) {
+  sm_to_twos_core(sm)
+}
+
+/// Exact bijection round-trip theorem on symmetric hardware domain [-63, 63].
+fn sign_mag_roundtrip_id(x: i64) -> i64 with [pure]
+  req x >= -63 && x <= 63
+  ens ret == x {
+  sm_to_twos_core(twos_to_sm_core(x))
+}

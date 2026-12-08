@@ -1,0 +1,48 @@
+mod lets1_int6_certified_converges
+
+/// Same LETS-1 (4-cycle, syndrome [1,1,1,1]) under certified `int6.S.M` ([-63, 63], S=8, alpha=4/8=0.5).
+/// Hook prior LLR=4.82 -> 39, data prior LLR=5.81 -> 46 (asymmetry preserved!).
+/// Converges on step 1 to exact ML error [1, 0, 1, 0] and stays converged (violating `never_converged`
+/// at depth 1 -> concrete convergence witness trace!).
+machine Lets1Int6Converges {
+  state {
+    v0_to_c: i64,
+    v1_to_c: i64,
+    converged: u64,
+    step: u64
+  }
+  init() {
+    v0_to_c = 39;
+    v1_to_c = 46;
+    converged = 0;
+    step = 0
+  }
+  action bp_iter()
+    ens converged <= 1 {
+    let a0: i64 = if v0_to_c < 0 then { 0 - v0_to_c } else { v0_to_c };
+    let a1: i64 = if v1_to_c < 0 then { 0 - v1_to_c } else { v1_to_c };
+    let s0: i64 = if v0_to_c < 0 then { 1 } else { 0 };
+    let s1: i64 = if v1_to_c < 0 then { 1 } else { 0 };
+    // Certified int6.S.M CNU with alpha = 4/8 = 0.5, round-to-nearest ((a*4+4)>>3)
+    let m_to_0_mag: i64 = ((a1 << 2) + 4) >> 3;
+    let m_to_1_mag: i64 = ((a0 << 2) + 4) >> 3;
+    let m_to_0: i64 = if ((1 + s1) & 1) == 1 then { 0 - m_to_0_mag } else { m_to_0_mag };
+    let m_to_1: i64 = if ((1 + s0) & 1) == 1 then { 0 - m_to_1_mag } else { m_to_1_mag };
+
+    let p0_raw: i64 = 39 + m_to_0 + m_to_0;
+    let p1_raw: i64 = 46 + m_to_1 + m_to_1;
+    let p0: i64 = if p0_raw < -63 then { -63 } else { if p0_raw > 63 then { 63 } else { p0_raw } };
+    let p1: i64 = if p1_raw < -63 then { -63 } else { if p1_raw > 63 then { 63 } else { p1_raw } };
+
+    let e0_raw: i64 = 39 + m_to_0;
+    let e1_raw: i64 = 46 + m_to_1;
+    v0_to_c = if e0_raw < -63 then { -63 } else { if e0_raw > 63 then { 63 } else { e0_raw } };
+    v1_to_c = if e1_raw < -63 then { -63 } else { if e1_raw > 63 then { 63 } else { e1_raw } };
+
+    let b0: u64 = if p0 < 0 then { 1 } else { 0 };
+    let b1: u64 = if p1 < 0 then { 1 } else { 0 };
+    converged = if b0 == 1 && b1 == 0 then { 1 } else { 0 };
+    step = step + 1
+  }
+  inv not_yet_converged { converged == 0 }
+}

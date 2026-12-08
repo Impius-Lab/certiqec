@@ -1,0 +1,24 @@
+[package]
+name = "certimwpf_crate"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Zero-unsafe formally certified outward-rounded + exact u128 dual verifier & drop-in wrapper for yuewuo/mwpf"
+
+[dependencies]
+mwpf = { git = "https://github.com/yuewuo/mwpf", rev = "f62ee179faa83a34372fd1f2fe9c450f1edd2eaa", default-features = false, features = ["f64_weight"] }
+num-bigint = "0.4.5"
+num-rational = "0.4.1"
+num-traits = "0.2.15"
+serde = { version = "1.0.217", features = ["derive"] }
+serde_json = "1.0.138"
+
+[profile.dev]
+debug = 0
+
+[profile.test]
+debug = 0
+
+[profile.release]
+debug = 0
+opt-level = 3

@@ -1,0 +1,61 @@
+mod lifted_upstream_kernels
+
+fn certimwpf_notify_grown_u128(sum_dual_variables: u128, length: u128, sum_grow_speed: u128) -> u128 with [pure]
+{
+  (sum_dual_variables + (length * sum_grow_speed))
+}
+
+fn fusion_blossom_edge_total_growth_i32(left_growth: i32, right_growth: i32, length: i32) -> i32 with [pure]
+{
+  let new_left = (left_growth + length);
+  (new_left + right_growth)
+}
+
+fn fusion_blossom_notify_grown_i32(sum_dual_variables: i32, length: i32, sum_grow_speed: i32) -> i32 with [pure]
+{
+  (sum_dual_variables + (length * sum_grow_speed))
+}
+
+fn fusion_blossom_remaining_length_i32(weight: i32, left_growth: i32, right_growth: i32) -> i32 with [pure]
+{
+  ((weight - left_growth) - right_growth)
+}
+
+fn mwpf_dual_edge_growth_update(growth_last: i64, global_time: i64, last_time: i64, grow_rate: i64) -> i64 with [pure]
+{
+  let dt = (global_time - last_time);
+  (growth_last + (dt * grow_rate))
+}
+
+fn mwpf_ordered_float_fuzzy_cmp(a: i64, b: i64) -> i64 with [pure]
+{
+  let diff = if (a >= b) then { (a - b) } else { (b - a) };
+  if (diff < 10) then { 0 } else { if (a < b) then { -1 } else { 1 } }
+}
+
+fn mwpf_ordered_float_fuzzy_eq(a: i64, b: i64) -> bool with [pure]
+{
+  let diff = if (a >= b) then { (a - b) } else { (b - a) };
+  (diff < 10)
+}
+
+machine CertiDualTracker {
+  state {
+    edge_weight: u128,
+    edge_growth: u128,
+    dual_obj: u128,
+    primal_opt: u128,
+  }
+  init()
+  {
+    edge_weight = 0;
+    edge_growth = 0;
+    dual_obj = 0;
+    primal_opt = 0;
+  }
+  action step_grow(delta: u128) with [pure]
+  {
+    if (((delta > 0) && ((edge_growth + delta) <= edge_weight)) && ((dual_obj + delta) <= primal_opt)) then { edge_growth = (edge_growth + delta);
+  dual_obj = (dual_obj + delta); } else { () }
+  }
+}

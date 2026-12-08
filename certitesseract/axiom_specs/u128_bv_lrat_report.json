@@ -1,0 +1,146 @@
+{
+  "module": "certitesseract_u128_admissibility",
+  "axiom_exe_sha256": "30B7823ED053449374E683EE75FE39C1D14EDF0A5D92BBC49F826284832E1E2D",
+  "functions_certified": 5,
+  "total_rup_steps": 320524,
+  "total_rat_steps": 0,
+  "zero_z3_zero_cadical_replay": true,
+  "tamper_checks_passed": 20,
+  "functions": {
+    "certi_u128_admissibility_k3": {
+      "status": "VERIFIED_LRAT",
+      "binwire_fn_hash_hex": "5d30c03e19da553a42863f75bcd398579122d097ee7df45e2e2a3dfd1393a9f0",
+      "receipt_file": "certi_u128_admissibility_k3.lrat.json",
+      "obligations": 3,
+      "rup_steps": 8716,
+      "rat_steps": 0,
+      "zero_solver_replay_ok": true,
+      "tamper_checks": {
+        "source_body_past_brace": {
+          "rc": 1,
+          "rejected": true
+        },
+        "binwire_fn_hash_hex": {
+          "rc": 1,
+          "rejected": true
+        },
+        "receipt_blake3_hex": {
+          "rc": 1,
+          "rejected": true
+        },
+        "receipts_0_lrat_hash_hex": {
+          "rc": 1,
+          "rejected": true
+        }
+      }
+    },
+    "certi_u128_admissibility_k567": {
+      "status": "VERIFIED_LRAT",
+      "binwire_fn_hash_hex": "5d30c03e19da553a42863f75bcd398579122d097ee7df45e2e2a3dfd1393a9f0",
+      "receipt_file": "certi_u128_admissibility_k567.lrat.json",
+      "obligations": 3,
+      "rup_steps": 233662,
+      "rat_steps": 0,
+      "zero_solver_replay_ok": true,
+      "tamper_checks": {
+        "source_body_past_brace": {
+          "rc": 1,
+          "rejected": true
+        },
+        "binwire_fn_hash_hex": {
+          "rc": 1,
+          "rejected": true
+        },
+        "receipt_blake3_hex": {
+          "rc": 1,
+          "rejected": true
+        },
+        "receipts_0_lrat_hash_hex": {
+          "rc": 1,
+          "rejected": true
+        }
+      }
+    },
+    "certi_u128_cross_mul_early_break_k3_k5": {
+      "status": "VERIFIED_LRAT",
+      "binwire_fn_hash_hex": "5d30c03e19da553a42863f75bcd398579122d097ee7df45e2e2a3dfd1393a9f0",
+      "receipt_file": "certi_u128_cross_mul_early_break_k3_k5.lrat.json",
+      "obligations": 6,
+      "rup_steps": 18506,
+      "rat_steps": 0,
+      "zero_solver_replay_ok": true,
+      "tamper_checks": {
+        "source_body_past_brace": {
+          "rc": 1,
+          "rejected": true
+        },
+        "binwire_fn_hash_hex": {
+          "rc": 1,
+          "rejected": true
+        },
+        "receipt_blake3_hex": {
+          "rc": 1,
+          "rejected": true
+        },
+        "receipts_0_lrat_hash_hex": {
+          "rc": 1,
+          "rejected": true
+        }
+      }
+    },
+    "certi_u128_astar_goal_dominance": {
+      "status": "VERIFIED_LRAT",
+      "binwire_fn_hash_hex": "5d30c03e19da553a42863f75bcd398579122d097ee7df45e2e2a3dfd1393a9f0",
+      "receipt_file": "certi_u128_astar_goal_dominance.lrat.json",
+      "obligations": 4,
+      "rup_steps": 59189,
+      "rat_steps": 0,
+      "zero_solver_replay_ok": true,
+      "tamper_checks": {
+        "source_body_past_brace": {
+          "rc": 1,
+          "rejected": true
+        },
+        "binwire_fn_hash_hex": {
+          "rc": 1,
+          "rejected": true
+        },
+        "receipt_blake3_hex": {
+          "rc": 1,
+          "rejected": true
+        },
+        "receipts_0_lrat_hash_hex": {
+          "rc": 1,
+          "rejected": true
+        }
+      }
+    },
+    "certi_u128_ieee754_canon_key": {
+      "status": "VERIFIED_LRAT",
+      "binwire_fn_hash_hex": "5d30c03e19da553a42863f75bcd398579122d097ee7df45e2e2a3dfd1393a9f0",
+      "receipt_file": "certi_u128_ieee754_canon_key.lrat.json",
+      "obligations": 2,
+      "rup_steps": 451,
+      "rat_steps": 0,
+      "zero_solver_replay_ok": true,
+      "tamper_checks": {
+        "source_body_past_brace": {
+          "rc": 1,
+          "rejected": true
+        },
+        "binwire_fn_hash_hex": {
+          "rc": 1,
+          "rejected": true
+        },
+        "receipt_blake3_hex": {
+          "rc": 1,
+          "rejected": true
+        },
+        "receipts_0_lrat_hash_hex": {
+          "rc": 1,
+          "rejected": true
+        }
+      }
+    }
+  }
+}

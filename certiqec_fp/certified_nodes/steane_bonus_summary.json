@@ -1,0 +1,29 @@
+{
+  "code": "[[7,1,3]] Steane Code (7-check Fano plane, t=1, all 8 wt<=1 errors x all 62 int6.S.M priors p in [2,63])",
+  "elapsed_s": 2.27,
+  "wasm_diff": {
+    "args": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      20
+    ],
+    "entry": "steane_7_1_3_zero_floor_t1",
+    "interpreter_status": "ok",
+    "matched": true,
+    "wasm_fuel_consumed": 8460,
+    "wasm_result": 1,
+    "wire_interpreter_result": 1
+  },
+  "verify_lrat_rc": 0,
+  "verify_lrat_status": "VERIFIED_LRAT",
+  "binwire_fn_hash_hex": "a1f1e42277dad65c6a45475e0b699a0b516746ef3c917cec0a25d4e681cdd4ad",
+  "receipt_blake3_hex": "12c33140a897fc7639c473ba515a4195a330c61634dbd8a8667cd55a855c24db",
+  "receipt_sha256": "69a753239e70401d5f4019cc21eac55fed1fe5f0311a9214485fc90b4df74fdb",
+  "rup_steps": 24004,
+  "rat_steps": 0
+}

@@ -1,0 +1,56 @@
+mod lifted_certitesseract_kernels
+
+fn certi_admissibility_sum3_u128(w: u128) -> u128 with [div]
+  req (w <= ((u64_to_u128(54210) << 64) | u64_to_u128(2003764205206896640)))
+{
+  let q: u128 = (w / 3);
+  ((q + q) + q)
+}
+
+fn certi_admissibility_sum5_u128(w: u128) -> u128 with [div]
+  req (w <= ((u64_to_u128(54210) << 64) | u64_to_u128(2003764205206896640)))
+{
+  let q: u128 = (w / 5);
+  ((((q + q) + q) + q) + q)
+}
+
+fn certi_astar_frontier_precedes_subopt_u128(g_opt: u128, h_lo: u128, w_opt: u128, w_bad: u128) -> bool with [pure]
+  req (w_opt <= ((u64_to_u128(54210) << 64) | u64_to_u128(2003764205206896640)))
+  req (w_bad <= ((u64_to_u128(54210) << 64) | u64_to_u128(2003764205206896640)))
+  req (g_opt <= w_opt)
+  req (h_lo <= (w_opt - g_opt))
+  req (w_bad > w_opt)
+{
+  let f_lo: u128 = (g_opt + h_lo);
+  (f_lo < w_bad)
+}
+
+fn certi_cross_mul_le_u128(w_a: u128, k_a: u64, w_b: u128, k_b: u64) -> bool with [pure]
+  req (k_a >= 1)
+  req (k_b >= 1)
+  req (w_a <= ((u64_to_u128(54210) << 64) | u64_to_u128(2003764205206896640)))
+  req (w_b <= ((u64_to_u128(54210) << 64) | u64_to_u128(2003764205206896640)))
+{
+  let kb: u128 = u64_to_u128(k_b);
+  let ka: u128 = u64_to_u128(k_a);
+  let lhs: u128 = (w_a * kb);
+  let rhs: u128 = (w_b * ka);
+  (lhs <= rhs)
+}
+
+fn certi_detcost_floor_u128(w: u128, k: u128) -> u128 with [div]
+  req (k >= 1)
+  req (w <= ((u64_to_u128(54210) << 64) | u64_to_u128(2003764205206896640)))
+{
+  (w / k)
+}
+
+fn certi_ieee754_canon_key_u128(bits: u64) -> u128 with [pure]
+{
+  let sign_mask: u64 = 9223372036854775808;
+  let all_ones: u64 = 18446744073709551615;
+  let norm: u64 = if (bits == sign_mask) then { 0 } else { bits };
+  let is_neg: bool = ((norm & sign_mask) != 0);
+  let ordered: u64 = if is_neg then { (norm ^ all_ones) } else { (norm ^ sign_mask) };
+  u64_to_u128(ordered)
+}

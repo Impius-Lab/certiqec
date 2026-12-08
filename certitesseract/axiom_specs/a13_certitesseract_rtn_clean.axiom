@@ -1,0 +1,66 @@
+mod a13_certitesseract_rtn_clean
+
+// Certified outward-rounded (`RTN` downward lower bounds + `RTP` upward goal upper bound)
+// IEEE-754 f64 arithmetic with Rump's subnormal floor `eta = 1.0e-300` for `CertiTesseract`.
+// AXIOM v12.1.0 A13-v2 (`--mode interval-soundness`) proves EVERY function CLEAN
+// (`VERIFIED_UNSAT`, `violations_found == 0`, exit code 0).
+
+fn certi_rtn_detcost_lower(w: f64, k: f64) -> f64 with [div]
+  req w >= 0.0
+  req k >= 1.0 {
+  let eps = 0.000000000000001;
+  let eta = 1.0e-300;
+  let raw = w / k;
+  raw * (1.0 - eps) - eta
+}
+
+fn certi_rtn_hsum3_lower(c0: f64, c1: f64, c2: f64) -> f64 with [pure]
+  req c0 >= 0.0
+  req c1 >= 0.0
+  req c2 >= 0.0 {
+  let eps = 0.000000000000001;
+  let eta = 1.0e-300;
+  let raw = (c0 + c1) + c2;
+  raw * (1.0 - eps) - eta
+}
+
+fn certi_rtn_hsum5_lower(c0: f64, c1: f64, c2: f64, c3: f64, c4: f64) -> f64 with [pure]
+  req c0 >= 0.0
+  req c1 >= 0.0
+  req c2 >= 0.0
+  req c3 >= 0.0
+  req c4 >= 0.0 {
+  let eps = 0.000000000000001;
+  let eta = 1.0e-300;
+  let raw = (((c0 + c1) + c2) + c3) + c4;
+  raw * (1.0 - eps) - eta
+}
+
+fn certi_rtn_incr_update_lower(h_prev: f64, old_dc: f64, new_dc: f64) -> f64 with [pure]
+  req h_prev >= 0.0
+  req old_dc >= 0.0
+  req new_dc >= 0.0 {
+  let eps = 0.000000000000001;
+  let eta = 1.0e-300;
+  let sub_hi = old_dc * (1.0 + eps) + eta;
+  let raw = (h_prev - sub_hi) + new_dc;
+  if raw >= 0.0 then { raw * (1.0 - eps) - eta } else { raw * (1.0 + eps) - eta }
+}
+
+fn certi_rtn_fscore_lower(g_cost: f64, h_cost: f64) -> f64 with [pure]
+  req g_cost >= 0.0
+  req h_cost >= 0.0 {
+  let eps = 0.000000000000001;
+  let eta = 1.0e-300;
+  let raw = g_cost + h_cost;
+  raw * (1.0 - eps) - eta
+}
+
+fn certi_rtp_goal_cost_upper(g0: f64, g1: f64) -> f64 with [pure]
+  req g0 >= 0.0
+  req g1 >= 0.0 {
+  let eps = 0.000000000000001;
+  let eta = 1.0e-300;
+  let raw = g0 + g1;
+  raw * (1.0 + eps) + eta
+}

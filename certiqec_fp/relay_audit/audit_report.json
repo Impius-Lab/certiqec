@@ -1,0 +1,793 @@
+{
+  "upstream_repo": "https://github.com/trmue/relay",
+  "upstream_version": "v0.3.0",
+  "upstream_commit": "5eb5b8fc61b2169066962ef90e4a6826024b5565",
+  "lift_rust": {
+    "ok": true,
+    "parse_verified": true,
+    "lifted_functions": [
+      "bound_value_magnitude_i8",
+      "cnu_abs_i8",
+      "cnu_scale_min_i8",
+      "compute_variable_prior_relay_i16",
+      "gamma_single_scale_trunc_i16",
+      "hard_decision_relay_i16",
+      "set_fixed_max_val_i32",
+      "vnu_deg3_accum_i8"
+    ],
+    "preserved_int_widths": [
+      "i16",
+      "i32",
+      "i8",
+      "u8"
+    ],
+    "unsupported_count": 0
+  },
+  "defects": {
+    "defect_a_unbounded_vnu_sum": {
+      "upstream_lines": "crates/relay_bp/src/bp/min_sum.rs:552, 567-568, 581 (and 481-485)",
+      "vnu_deg3_obligations": {
+        "all_unsat": false,
+        "cache_hit": false,
+        "cache_key_hex": "b624d9926a2f33bbe5c52ce887b3b8d9c9d05250c2b8eae9ceb8a72112ad6879",
+        "function": "vnu_deg3_accum_i8",
+        "obligations": [
+          {
+            "blake3_digest": "8a903cc88e1aa8dbe67bda0f8312e7f6f9610e20024855262209052e0a76c6ff",
+            "clause_description": "ensures clause #0",
+            "clause_index": 0,
+            "counterexample_inputs": {
+              "c0": 48,
+              "c1": 61,
+              "c2": 59,
+              "prior": 24
+            },
+            "elapsed_ms": 10,
+            "index": 0,
+            "logic": "QF_BV",
+            "obligation_name": "vnu_deg3_accum_i8_ensures_0",
+            "smtlib2_bytes": 863,
+            "verdict": "SAT"
+          }
+        ],
+        "obligations_count": 1,
+        "ok": true,
+        "_is_error": false
+      },
+      "cnu_mul_before_div_obligations": {
+        "all_unsat": false,
+        "cache_hit": false,
+        "cache_key_hex": "80a0765100b9e642cf1c3912bc293d128693931bb9e5137050fe90a6e8bd5af3",
+        "function": "cnu_scale_min_i8",
+        "obligations": [
+          {
+            "blake3_digest": "7610517fb2354503e2f3cf571a35a4592f7e9bc3dd5c36a7a780803e54b0576c",
+            "clause_description": "ensures clause #0",
+            "clause_index": 0,
+            "counterexample_inputs": {
+              "alpha_scaled": 4,
+              "min_msg": 62,
+              "scale_val": 8
+            },
+            "elapsed_ms": 0,
+            "index": 0,
+            "logic": "QF_BV",
+            "obligation_name": "cnu_scale_min_i8_ensures_0",
+            "smtlib2_bytes": 406,
+            "verdict": "SAT"
+          }
+        ],
+        "obligations_count": 1,
+        "ok": true,
+        "_is_error": false
+      }
+    },
+    "defect_b_pre_div_truncation": {
+      "upstream_lines": "crates/relay_bp/src/bp/min_sum.rs:521-525",
+      "obligations": {
+        "all_unsat": false,
+        "cache_hit": false,
+        "cache_key_hex": "789cd3510ec79d398e9d3319203141b83bc828888b83747c17831fb1eb8b6504",
+        "function": "compute_variable_prior_check",
+        "obligations": [
+          {
+            "blake3_digest": "78c657ef3d9e0dae72da27ecf71a3c828171c5142ab7de13fd0af7a64fd3ad44",
+            "clause_description": "ensures clause #0",
+            "clause_index": 0,
+            "counterexample_inputs": {
+              "gamma_s": 1,
+              "log_prior": 2,
+              "posterior": 4
+            },
+            "elapsed_ms": 3,
+            "index": 0,
+            "logic": "QF_BV",
+            "obligation_name": "compute_variable_prior_check_ensures_0",
+            "smtlib2_bytes": 556,
+            "verdict": "SAT"
+          }
+        ],
+        "obligations_count": 1,
+        "ok": true,
+        "_is_error": false
+      },
+      "clover_adjudication": {
+        "actionable_guidance": "Both candidates #0 and #1 satisfy `dmem_update`'s `ens` contract, but on inputs {\"gamma_s\":6,\"log_prior\":1,\"posterior\":43} candidate #0 returns `30` while candidate #1 returns `32`. Strengthen `ens` to rule out the unintended behavior.",
+        "candidate_results": [
+          {
+            "candidate_index": 0,
+            "counterexample": null,
+            "equivalence_class_id": 0,
+            "error": null,
+            "obligations_count": 1,
+            "verified": true
+          },
+          {
+            "candidate_index": 1,
+            "counterexample": null,
+            "equivalence_class_id": 1,
+            "error": null,
+            "obligations_count": 1,
+            "verified": true
+          }
+        ],
+        "distinguishing_witnesses": [
+          {
+            "candidate_a": 0,
+            "candidate_b": 1,
+            "class_a": 0,
+            "class_b": 1,
+            "distinguishing_inputs": {
+              "gamma_s": 6,
+              "log_prior": 1,
+              "posterior": 43
+            },
+            "output_a": "30",
+            "output_b": "32",
+            "suggested_refinement": "Both candidates #0 and #1 satisfy `dmem_update`'s `ens` contract, but on inputs {\"gamma_s\":6,\"log_prior\":1,\"posterior\":43} candidate #0 returns `30` while candidate #1 returns `32`. Strengthen `ens` to rule out the unintended behavior."
+          }
+        ],
+        "elapsed_ms": 21,
+        "equivalence_classes": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "function": "dmem_update",
+        "is_unambiguous": false,
+        "ok": true,
+        "spec_status": "AMBIGUOUS_SPEC",
+        "total_candidates": 2,
+        "verified_candidates": 2,
+        "_is_error": false
+      }
+    },
+    "defect_c_twos_complement_min_overflow": {
+      "upstream_lines": "crates/relay_bp/src/bp/min_sum.rs:80, 138, 388, 400, 495, 501, 654-655",
+      "set_fixed_fits_i8": {
+        "all_unsat": false,
+        "cache_hit": false,
+        "cache_key_hex": "df1585cba6d48a6b6f7d32039005a2b0e4ed60a080bf89437c158d097064310f",
+        "function": "set_fixed_fits_i8",
+        "obligations": [
+          {
+            "blake3_digest": "e5b46867656b265eee91062a064c7cb244644c83808ac4ae67f76deaa290221a",
+            "clause_description": "E0311_SHIFT_OVERFLOW: shift amount for '<<' must be < 64",
+            "clause_index": 0,
+            "counterexample_inputs": null,
+            "elapsed_ms": 0,
+            "index": 0,
+            "logic": "QF_BV",
+            "obligation_name": "set_fixed_fits_i8_E0311_SHIFT_OVERFLOW: shift amount for '<<' must be < 64_0_0",
+            "smtlib2_bytes": 191,
+            "verdict": "UNSAT"
+          },
+          {
+            "blake3_digest": "12d4a7ac06f923d7442269c8500ea53c029d6595f5fbff413ac52386f5f81754",
+            "clause_description": "ensures clause #0",
+            "clause_index": 0,
+            "counterexample_inputs": {
+              "int_bits": 8
+            },
+            "elapsed_ms": 0,
+            "index": 1,
+            "logic": "QF_BV",
+            "obligation_name": "set_fixed_fits_i8_ensures_0",
+            "smtlib2_bytes": 211,
+            "verdict": "SAT"
+          }
+        ],
+        "obligations_count": 2,
+        "ok": true,
+        "_is_error": false
+      },
+      "cnu_abs_i8": {
+        "all_unsat": false,
+        "cache_hit": false,
+        "cache_key_hex": "b127a7d6270c630c814cf28b1cf7e78a49318bbb75836a1c94314eb47f2524f2",
+        "function": "cnu_abs_i8",
+        "obligations": [
+          {
+            "blake3_digest": "f3e167385af1c0d8de5c9492ba417e395e0fa62499d26da6ab6b13edb32af99c",
+            "clause_description": "ensures clause #0",
+            "clause_index": 0,
+            "counterexample_inputs": {
+              "msg": -128
+            },
+            "elapsed_ms": 0,
+            "index": 0,
+            "logic": "QF_BV",
+            "obligation_name": "cnu_abs_i8_ensures_0",
+            "smtlib2_bytes": 218,
+            "verdict": "SAT"
+          }
+        ],
+        "obligations_count": 1,
+        "ok": true,
+        "_is_error": false
+      },
+      "bound_value_magnitude_i8": {
+        "all_unsat": false,
+        "cache_hit": false,
+        "cache_key_hex": "e044dadf7e3e2d4b4addde4d48342226db5137f33ddeebcb0618737ea81471b2",
+        "function": "bound_value_magnitude_i8",
+        "obligations": [
+          {
+            "blake3_digest": "3f145b91561f8987a940c2812e3023a4a21626ea93ce7d7eb30aca2af7283c9e",
+            "clause_description": "ensures clause #0",
+            "clause_index": 0,
+            "counterexample_inputs": {
+              "max_val": -128,
+              "value": -127
+            },
+            "elapsed_ms": 0,
+            "index": 0,
+            "logic": "QF_BV",
+            "obligation_name": "bound_value_magnitude_i8_ensures_0",
+            "smtlib2_bytes": 374,
+            "verdict": "SAT"
+          }
+        ],
+        "obligations_count": 1,
+        "ok": true,
+        "_is_error": false
+      }
+    },
+    "defect_d_tie_break_and_issue45": {
+      "upstream_lines": "crates/relay_bp/src/bp/min_sum.rs:665, 242, 323 (Issue #45)",
+      "clover_tie_break": {
+        "actionable_guidance": "Both candidates #0 and #1 satisfy `hard_decision_tie`'s `ens` contract, but on inputs {\"posterior\":0,\"prior\":1} candidate #0 returns `1` while candidate #1 returns `0`. Strengthen `ens` to rule out the unintended behavior.",
+        "candidate_results": [
+          {
+            "candidate_index": 0,
+            "counterexample": null,
+            "equivalence_class_id": 0,
+            "error": null,
+            "obligations_count": 1,
+            "verified": true
+          },
+          {
+            "candidate_index": 1,
+            "counterexample": null,
+            "equivalence_class_id": 1,
+            "error": null,
+            "obligations_count": 1,
+            "verified": true
+          }
+        ],
+        "distinguishing_witnesses": [
+          {
+            "candidate_a": 0,
+            "candidate_b": 1,
+            "class_a": 0,
+            "class_b": 1,
+            "distinguishing_inputs": {
+              "posterior": 0,
+              "prior": 1
+            },
+            "output_a": "1",
+            "output_b": "0",
+            "suggested_refinement": "Both candidates #0 and #1 satisfy `hard_decision_tie`'s `ens` contract, but on inputs {\"posterior\":0,\"prior\":1} candidate #0 returns `1` while candidate #1 returns `0`. Strengthen `ens` to rule out the unintended behavior."
+          }
+        ],
+        "elapsed_ms": 0,
+        "equivalence_classes": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "function": "hard_decision_tie",
+        "is_unambiguous": false,
+        "ok": true,
+        "spec_status": "AMBIGUOUS_SPEC",
+        "total_candidates": 2,
+        "verified_candidates": 2,
+        "_is_error": false
+      },
+      "issue45_negative_gamma_obligations": {
+        "all_unsat": false,
+        "cache_hit": false,
+        "cache_key_hex": "4b64532d680dd42a33381f43feae73ed9df97235a8827a4c03d94f9f60090ecf",
+        "function": "gamma_single_scale_nonzero",
+        "obligations": [
+          {
+            "blake3_digest": "eb7bc34d66047d44d88ed0235fe3e51a921ff292de19fe08b392fc5681b67270",
+            "clause_description": "ensures clause #0",
+            "clause_index": 0,
+            "counterexample_inputs": {
+              "gamma_num_pct": -20
+            },
+            "elapsed_ms": 0,
+            "index": 0,
+            "logic": "QF_BV",
+            "obligation_name": "gamma_single_scale_nonzero_ensures_0",
+            "smtlib2_bytes": 229,
+            "verdict": "SAT"
+          }
+        ],
+        "obligations_count": 1,
+        "ok": true,
+        "_is_error": false
+      },
+      "axiom_sm_zero_tie_trap": {
+        "bmc_steps": 3,
+        "elapsed_ms": 5,
+        "first_attack_trace": {
+          "#meta": {
+            "format": "axiom-itf-v1",
+            "machine": "ZeroTieTrap",
+            "violatedInvariant": "zero_syndrome_preserved",
+            "violationDepth": 1
+          },
+          "elapsed_ms": 2,
+          "format": "axiom-itf-v1",
+          "k_steps": 3,
+          "machine": "ZeroTieTrap",
+          "reproducer_inputs": {
+            "init_args": {},
+            "tx_sequence": [
+              {
+                "action": "relay_hard_decision_step",
+                "args": {},
+                "step": 0
+              }
+            ]
+          },
+          "safe_up_to_k": false,
+          "states": [
+            {
+              "#meta": {
+                "actionTaken": "init",
+                "changedVars": [
+                  "b0",
+                  "b1",
+                  "b2",
+                  "converged",
+                  "p0",
+                  "p1",
+                  "p2"
+                ],
+                "index": 0,
+                "nondetPicks": {}
+              },
+              "b0": {
+                "#bigint": "0"
+              },
+              "b1": {
+                "#bigint": "0"
+              },
+              "b2": {
+                "#bigint": "0"
+              },
+              "converged": {
+                "#bigint": "1"
+              },
+              "p0": {
+                "#bigint": "0"
+              },
+              "p1": {
+                "#bigint": "0"
+              },
+              "p2": {
+                "#bigint": "0"
+              }
+            },
+            {
+              "#meta": {
+                "actionTaken": "relay_hard_decision_step",
+                "changedVars": [
+                  "b0",
+                  "b1",
+                  "b2",
+                  "converged"
+                ],
+                "index": 1,
+                "nondetPicks": {}
+              },
+              "b0": {
+                "#bigint": "1"
+              },
+              "b1": {
+                "#bigint": "1"
+              },
+              "b2": {
+                "#bigint": "1"
+              },
+              "converged": {
+                "#bigint": "0"
+              },
+              "p0": {
+                "#bigint": "0"
+              },
+              "p1": {
+                "#bigint": "0"
+              },
+              "p2": {
+                "#bigint": "0"
+              }
+            }
+          ],
+          "varTypes": {
+            "b0": "u64",
+            "b1": "u64",
+            "b2": "u64",
+            "converged": "u64",
+            "p0": "i16",
+            "p1": "i16",
+            "p2": "i16"
+          },
+          "vars": [
+            "b0",
+            "b1",
+            "b2",
+            "converged",
+            "p0",
+            "p1",
+            "p2"
+          ],
+          "violated_invariant": "zero_syndrome_preserved",
+          "violation_depth": 1
+        },
+        "format": "axiom-itf-v1",
+        "inductive": true,
+        "machines": [
+          {
+            "bmc_itf": {
+              "#meta": {
+                "format": "axiom-itf-v1",
+                "machine": "ZeroTieTrap",
+                "violatedInvariant": "zero_syndrome_preserved",
+                "violationDepth": 1
+              },
+              "elapsed_ms": 2,
+              "format": "axiom-itf-v1",
+              "k_steps": 3,
+              "machine": "ZeroTieTrap",
+              "reproducer_inputs": {
+                "init_args": {},
+                "tx_sequence": [
+                  {
+                    "action": "relay_hard_decision_step",
+                    "args": {},
+                    "step": 0
+                  }
+                ]
+              },
+              "safe_up_to_k": false,
+              "states": [
+                {
+                  "#meta": {
+                    "actionTaken": "init",
+                    "changedVars": [
+                      "b0",
+                      "b1",
+                      "b2",
+                      "converged",
+                      "p0",
+                      "p1",
+                      "p2"
+                    ],
+                    "index": 0,
+                    "nondetPicks": {}
+                  },
+                  "b0": {
+                    "#bigint": "0"
+                  },
+                  "b1": {
+                    "#bigint": "0"
+                  },
+                  "b2": {
+                    "#bigint": "0"
+                  },
+                  "converged": {
+                    "#bigint": "1"
+                  },
+                  "p0": {
+                    "#bigint": "0"
+                  },
+                  "p1": {
+                    "#bigint": "0"
+                  },
+                  "p2": {
+                    "#bigint": "0"
+                  }
+                },
+                {
+                  "#meta": {
+                    "actionTaken": "relay_hard_decision_step",
+                    "changedVars": [
+                      "b0",
+                      "b1",
+                      "b2",
+                      "converged"
+                    ],
+                    "index": 1,
+                    "nondetPicks": {}
+                  },
+                  "b0": {
+                    "#bigint": "1"
+                  },
+                  "b1": {
+                    "#bigint": "1"
+                  },
+                  "b2": {
+                    "#bigint": "1"
+                  },
+                  "converged": {
+                    "#bigint": "0"
+                  },
+                  "p0": {
+                    "#bigint": "0"
+                  },
+                  "p1": {
+                    "#bigint": "0"
+                  },
+                  "p2": {
+                    "#bigint": "0"
+                  }
+                }
+              ],
+              "varTypes": {
+                "b0": "u64",
+                "b1": "u64",
+                "b2": "u64",
+                "converged": "u64",
+                "p0": "i16",
+                "p1": "i16",
+                "p2": "i16"
+              },
+              "vars": [
+                "b0",
+                "b1",
+                "b2",
+                "converged",
+                "p0",
+                "p1",
+                "p2"
+              ],
+              "violated_invariant": "zero_syndrome_preserved",
+              "violation_depth": 1
+            },
+            "bmc_steps": 3,
+            "inductive_itf": {
+              "all_actions_proved": false,
+              "base_proved": true,
+              "elapsed_ms": 2,
+              "format": "axiom-itf-v1",
+              "inductive_proved": false,
+              "machine": "ZeroTieTrap",
+              "obligations": [
+                {
+                  "counterexample": null,
+                  "kind": "base",
+                  "name": "base::zero_syndrome_preserved",
+                  "proved": true
+                },
+                {
+                  "counterexample": {
+                    "__sm_cond_10": false,
+                    "__sm_cond_13": false,
+                    "__sm_cond_17": false,
+                    "__sm_cond_7": true,
+                    "__sm_ite_11": {
+                      "#bigint": "0"
+                    },
+                    "__sm_ite_14": {
+                      "#bigint": "0"
+                    },
+                    "__sm_ite_18": {
+                      "#bigint": "0"
+                    },
+                    "__sm_ite_8": {
+                      "#bigint": "1"
+                    },
+                    "__sm_let_16": {
+                      "#bigint": "1"
+                    },
+                    "__sm_upd_12": {
+                      "#bigint": "0"
+                    },
+                    "__sm_upd_15": {
+                      "#bigint": "0"
+                    },
+                    "__sm_upd_19": {
+                      "#bigint": "0"
+                    },
+                    "__sm_upd_9": {
+                      "#bigint": "1"
+                    },
+                    "pre_b0_3": {
+                      "#bigint": "0"
+                    },
+                    "pre_b1_4": {
+                      "#bigint": "0"
+                    },
+                    "pre_b2_5": {
+                      "#bigint": "0"
+                    },
+                    "pre_converged_6": {
+                      "#bigint": "1"
+                    },
+                    "pre_p0_0": {
+                      "#bigint": "32769"
+                    },
+                    "pre_p1_1": {
+                      "#bigint": "1"
+                    },
+                    "pre_p2_2": {
+                      "#bigint": "1"
+                    }
+                  },
+                  "kind": "inductive_step",
+                  "name": "step::relay_hard_decision_step::zero_syndrome_preserved",
+                  "proved": false
+                },
+                {
+                  "counterexample": null,
+                  "kind": "action_ensures",
+                  "name": "ensures::relay_hard_decision_step#0",
+                  "proved": true
+                }
+              ],
+              "reentrancy_safe": true
+            },
+            "inductive_proved": false,
+            "machine": "ZeroTieTrap",
+            "safe_up_to_k": false
+          }
+        ],
+        "machines_checked": 1,
+        "ok": true,
+        "status": "ATTACK_TRACE_FOUND",
+        "timeout_ms": 15000,
+        "traces": [
+          {
+            "#meta": {
+              "format": "axiom-itf-v1",
+              "machine": "ZeroTieTrap",
+              "violatedInvariant": "zero_syndrome_preserved",
+              "violationDepth": 1
+            },
+            "elapsed_ms": 2,
+            "format": "axiom-itf-v1",
+            "k_steps": 3,
+            "machine": "ZeroTieTrap",
+            "reproducer_inputs": {
+              "init_args": {},
+              "tx_sequence": [
+                {
+                  "action": "relay_hard_decision_step",
+                  "args": {},
+                  "step": 0
+                }
+              ]
+            },
+            "safe_up_to_k": false,
+            "states": [
+              {
+                "#meta": {
+                  "actionTaken": "init",
+                  "changedVars": [
+                    "b0",
+                    "b1",
+                    "b2",
+                    "converged",
+                    "p0",
+                    "p1",
+                    "p2"
+                  ],
+                  "index": 0,
+                  "nondetPicks": {}
+                },
+                "b0": {
+                  "#bigint": "0"
+                },
+                "b1": {
+                  "#bigint": "0"
+                },
+                "b2": {
+                  "#bigint": "0"
+                },
+                "converged": {
+                  "#bigint": "1"
+                },
+                "p0": {
+                  "#bigint": "0"
+                },
+                "p1": {
+                  "#bigint": "0"
+                },
+                "p2": {
+                  "#bigint": "0"
+                }
+              },
+              {
+                "#meta": {
+                  "actionTaken": "relay_hard_decision_step",
+                  "changedVars": [
+                    "b0",
+                    "b1",
+                    "b2",
+                    "converged"
+                  ],
+                  "index": 1,
+                  "nondetPicks": {}
+                },
+                "b0": {
+                  "#bigint": "1"
+                },
+                "b1": {
+                  "#bigint": "1"
+                },
+                "b2": {
+                  "#bigint": "1"
+                },
+                "converged": {
+                  "#bigint": "0"
+                },
+                "p0": {
+                  "#bigint": "0"
+                },
+                "p1": {
+                  "#bigint": "0"
+                },
+                "p2": {
+                  "#bigint": "0"
+                }
+              }
+            ],
+            "varTypes": {
+              "b0": "u64",
+              "b1": "u64",
+              "b2": "u64",
+              "converged": "u64",
+              "p0": "i16",
+              "p1": "i16",
+              "p2": "i16"
+            },
+            "vars": [
+              "b0",
+              "b1",
+              "b2",
+              "converged",
+              "p0",
+              "p1",
+              "p2"
+            ],
+            "violated_invariant": "zero_syndrome_preserved",
+            "violation_depth": 1
+          }
+        ],
+        "verified": false,
+        "violations_found": 1,
+        "_is_error": false
+      }
+    }
+  }
+}

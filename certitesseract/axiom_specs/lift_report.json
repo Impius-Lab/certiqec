@@ -1,0 +1,43 @@
+{
+  "server_version": "12.1.0",
+  "axiom_exe_sha256": "30B7823ED053449374E683EE75FE39C1D14EDF0A5D92BBC49F826284832E1E2D",
+  "source_file": "certitesseract_crate/src/lift_kernels.rs",
+  "parse_verified": true,
+  "lifted_functions": [
+    "certi_admissibility_sum3_u128",
+    "certi_admissibility_sum5_u128",
+    "certi_astar_frontier_precedes_subopt_u128",
+    "certi_cross_mul_le_u128",
+    "certi_detcost_floor_u128",
+    "certi_ieee754_canon_key_u128"
+  ],
+  "unsupported": [],
+  "z3_lifted_frontier_all_unsat": true,
+  "z3_uncertified_overshoot_all_unsat": false,
+  "z3_uncertified_overshoot_witness": {
+    "all_unsat": false,
+    "cache_hit": false,
+    "cache_key_hex": "48490d04e3b051266be97bb4f31c28a2c0949d792e6417561c7339196a7b7478",
+    "function": "probe_uncertified_rn_overshoot_astar",
+    "obligations": [
+      {
+        "blake3_digest": "b92229543bf4108b8552739e3c9551698199c80654c083e29b943a65e0935dfa",
+        "clause_description": "ensures clause #0",
+        "clause_index": 0,
+        "counterexample_inputs": {
+          "g_opt": "147612024365296718594",
+          "w_bad": "151263339476193943554658",
+          "w_opt": "151263339476193943554657"
+        },
+        "elapsed_ms": 9,
+        "index": 0,
+        "logic": "QF_BV",
+        "obligation_name": "probe_uncertified_rn_overshoot_astar_ensures_0",
+        "smtlib2_bytes": 437,
+        "verdict": "SAT"
+      }
+    ],
+    "obligations_count": 1,
+    "ok": true
+  }
+}

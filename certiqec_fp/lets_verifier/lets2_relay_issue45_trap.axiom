@@ -1,0 +1,47 @@
+mod lets2_relay_issue45_trap
+
+/// LETS-2 Symmetric 4-cycle trapping set under upstream `trmue/relay` integer mode (S=4).
+/// Disordered Relay negative memory gamma0 = -0.2 truncates to `int(4 * -0.2) = 0 == gamma1`,
+/// destroying symmetry breaking (Issue #45): both VNs remain locked in lockstep (`converged == 0`).
+machine Lets2RelayIssue45Trap {
+  state {
+    v0: i64,
+    v1: i64,
+    post0: i64,
+    post1: i64,
+    converged: u64
+  }
+  init() {
+    v0 = 10;
+    v1 = 10;
+    post0 = 10;
+    post1 = 10;
+    converged = 0
+  }
+  action relay_step()
+    ens converged == 0 {
+    let a0: i64 = if v0 < 0 then { 0 - v0 } else { v0 };
+    let a1: i64 = if v1 < 0 then { 0 - v1 } else { v1 };
+    let s0: i64 = if v0 < 0 then { 1 } else { 0 };
+    let s1: i64 = if v1 < 0 then { 1 } else { 0 };
+    let m0_mag: i64 = (a1 * 3) >> 2;
+    let m1_mag: i64 = (a0 * 3) >> 2;
+    let m0: i64 = if ((1 + s1) & 1) == 1 then { 0 - m0_mag } else { m0_mag };
+    let m1: i64 = if ((1 + s0) & 1) == 1 then { 0 - m1_mag } else { m1_mag };
+    // Because g0 = trunc(4 * -0.20) == 0 and g1 = 0, pre-div trunc gives (10/4)*4 = 8
+    let pe0: i64 = 8;
+    let pe1: i64 = 8;
+    let np0: i64 = pe0 + m0 + m0;
+    let np1: i64 = pe1 + m1 + m1;
+    post0 = if np0 < -63 then { -63 } else { if np0 > 63 then { 63 } else { np0 } };
+    post1 = if np1 < -63 then { -63 } else { if np1 > 63 then { 63 } else { np1 } };
+    let nv0: i64 = pe0 + m0;
+    let nv1: i64 = pe1 + m1;
+    v0 = if nv0 < -63 then { -63 } else { if nv0 > 63 then { 63 } else { nv0 } };
+    v1 = if nv1 < -63 then { -63 } else { if nv1 > 63 then { 63 } else { nv1 } };
+    let b0: u64 = if post0 <= 0 then { 1 } else { 0 };
+    let b1: u64 = if post1 <= 0 then { 1 } else { 0 };
+    converged = if ((b0 + b1) & 1) == 1 then { 1 } else { 0 }
+  }
+  inv permanently_trapped { converged == 0 && v0 == v1 && post0 == post1 }
+}

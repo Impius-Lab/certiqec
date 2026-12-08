@@ -1,0 +1,61 @@
+{
+  "binwire_fn_hash_hex": "5d30c03e19da553a42863f75bcd398579122d097ee7df45e2e2a3dfd1393a9f0",
+  "certification_level": "Tier3BvLratZeroTrust",
+  "file": "C:\\Users\\Houssem\\Documents\\research\\axiom-science\\wave5b_certitesseract\\axiom_specs\\certitesseract_u128_admissibility.axiom",
+  "function": "certi_u128_admissibility_k567",
+  "hash_verified": true,
+  "mode": "certify",
+  "obligations_certified": 3,
+  "ok": true,
+  "receipt_blake3_hex": "ac4e721db24f6cffadd7253011a922480dcfe4b6ff78b8945189f967c6197a1a",
+  "receipt_checked": false,
+  "receipts": [
+    {
+      "binwire_fn_hash_hex": "5d30c03e19da553a42863f75bcd398579122d097ee7df45e2e2a3dfd1393a9f0",
+      "clauses_added": 7945,
+      "cnf_hash_hex": "87f93c81c2c28e188af31f4fbebb45034f50a4b70ec94d31912552ec6dca26b7",
+      "fn_name": "certi_u128_admissibility_k567::certi_u128_admissibility_k567_E0318_SPEC_ARITH_OVERFLOW_ens_0_0",
+      "lrat_hash_hex": "e7fd1244e0e48ee8d78c6e916a8d1c09e254172c7d80037edc681fcd12678adf",
+      "num_orig_clauses": 43263,
+      "num_vars": 13919,
+      "rat_steps": 0,
+      "receipt_blake3_hex": "6ba691b3287edaac30f9a781fa50a4729b3efb1bcac7c5a33b6603f63e65bc63",
+      "rup_steps": 7945,
+      "vc_hash_hex": "41b5640b37ac25a310a0a2e285f21369ecb93b04697fbabaf6a4c8c2a5286cea"
+    },
+    {
+      "binwire_fn_hash_hex": "5d30c03e19da553a42863f75bcd398579122d097ee7df45e2e2a3dfd1393a9f0",
+      "clauses_added": 8185,
+      "cnf_hash_hex": "8bb367115f80ebaff815c458fc9d77adf04dfae756ec1e2937aa247d09f558c6",
+      "fn_name": "certi_u128_admissibility_k567::certi_u128_admissibility_k567_E0318_SPEC_ARITH_OVERFLOW_ens_0_1",
+      "lrat_hash_hex": "cb1579fe95a346435de86411ce62c0ec497e8f81d499c44a299f9e76b2cac985",
+      "num_orig_clauses": 45429,
+      "num_vars": 14556,
+      "rat_steps": 0,
+      "receipt_blake3_hex": "9388153335ab5ea777f1419aee2eada8d4c56c19cf811e57f44ea53d2bdabed9",
+      "rup_steps": 8185,
+      "vc_hash_hex": "957b97893913f913d349234db442cfde8cc9e1c196d8c3bc95af35e3c55e26fe"
+    },
+    {
+      "binwire_fn_hash_hex": "5d30c03e19da553a42863f75bcd398579122d097ee7df45e2e2a3dfd1393a9f0",
+      "clauses_added": 217532,
+      "cnf_hash_hex": "9acaad500442d8c38607d5efaceb62731469f10847d75f1293a8be5fe6cb71ec",
+      "fn_name": "certi_u128_admissibility_k567::certi_u128_admissibility_k567_ensures_0",
+      "lrat_hash_hex": "a30abce50418c22f635d588b1fbba78d5e79995b9f6c2831d14ab00a6ef8ad4c",
+      "num_orig_clauses": 49744,
+      "num_vars": 15825,
+      "rat_steps": 0,
+      "receipt_blake3_hex": "cf92bf0a87acb4b0252e51415d7f0e663257002411d4c561acb44e956deeaf4b",
+      "rup_steps": 217532,
+      "vc_hash_hex": "4844ad3ca64785aac208e9efe1f3c44badeda6f8726fbae862c81b43d6b9d213"
+    }
+  ],
+  "solver_used": "cadical_lrat",
+  "status": "VERIFIED_LRAT",
+  "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+  "tcb_verify_latency_us": 505549,
+  "total_orig_clauses": 138436,
+  "total_rat_steps": 0,
+  "total_rup_steps": 233662,
+  "total_vars": 44300
+}

@@ -1,0 +1,56 @@
+mod dmem_bp_exact
+
+/// 5-bit signed FPGA shift-and-add multiplier: exact d * g for d in [-126, 126], g in [-4, 12].
+/// Zero DSP blocks, zero 64-bit multiplier blowup in SMT/BV-LRAT.
+fn mul_s5(d: i64, g: i64) -> i64 with [pure] {
+  let ga: i64 = if g < 0 then { 0 - g } else { g };
+  let p0: i64 = if (ga & 1) != 0 then { d } else { 0 };
+  let p1: i64 = if (ga & 2) != 0 then { d << 1 } else { 0 };
+  let p2: i64 = if (ga & 4) != 0 then { d << 2 } else { 0 };
+  let p3: i64 = if (ga & 8) != 0 then { d << 3 } else { 0 };
+  let s: i64 = p0 + p1 + p2 + p3;
+  if g < 0 then { 0 - s } else { s }
+}
+
+/// Exact Disordered-Memory (DMem-BP) variable prior update:
+///   prior_eff = round_half_away( (log_prior * (M - gamma_m) + posterior * gamma_m) / M )
+/// with separate LLR scale S = 8 (range [-63, 63]) and memory scale M = 16 (gamma_m in [-4, 12],
+/// covering gamma in [-0.25, +0.75] at 0.0625 resolution — curing BOTH Defect (b) pre-division
+/// truncation collapse AND Issue #45 negative-gamma annihilation!).
+///
+/// Proves:
+/// 1. Exact range closure [-63, 63],
+/// 2. Tight <= 0.5 ULP rounding error envelope (half-away-from-zero tie direction pinned uniquely),
+/// 3. Exact saturation at +-63 when |ideal| > 63*16 = 1008,
+/// 4. Zero positive-prior collapse: log_prior >= 1 && posterior >= 1 && gamma_m >= 0 => ret >= 1.
+fn dmem_bp_exact_step(log_prior: i64, posterior: i64, gamma_m: i64) -> i64 with [pure]
+  req log_prior >= -63 && log_prior <= 63
+  req posterior >= -63 && posterior <= 63
+  req gamma_m >= -4 && gamma_m <= 12
+  ens ret >= -63 && ret <= 63
+  ens (((log_prior << 4) + mul_s5(posterior - log_prior, gamma_m)) <= 1008 || ret == 63)
+  ens (((log_prior << 4) + mul_s5(posterior - log_prior, gamma_m)) >= -1008 || ret == -63)
+  ens (((log_prior << 4) + mul_s5(posterior - log_prior, gamma_m)) < 0
+    || ((log_prior << 4) + mul_s5(posterior - log_prior, gamma_m)) > 1008
+    || (((ret << 4) - ((log_prior << 4) + mul_s5(posterior - log_prior, gamma_m))) >= -7
+     && ((ret << 4) - ((log_prior << 4) + mul_s5(posterior - log_prior, gamma_m))) <= 8))
+  ens (((log_prior << 4) + mul_s5(posterior - log_prior, gamma_m)) >= 0
+    || ((log_prior << 4) + mul_s5(posterior - log_prior, gamma_m)) < -1008
+    || (((ret << 4) - ((log_prior << 4) + mul_s5(posterior - log_prior, gamma_m))) >= -8
+     && ((ret << 4) - ((log_prior << 4) + mul_s5(posterior - log_prior, gamma_m))) <= 7))
+  ens (log_prior < 1 || posterior < 1 || gamma_m < 0 || ret >= 1) {
+  let num: i64 = (log_prior << 4) + mul_s5(posterior - log_prior, gamma_m);
+  let abs_num: i64 = if num < 0 then { 0 - num } else { num };
+  let mag: i64 = (abs_num + 8) >> 4;
+  let signed_res: i64 = if num < 0 then { 0 - mag } else { mag };
+  if signed_res < -63 then { -63 } else { if signed_res > 63 then { 63 } else { signed_res } }
+}
+
+/// Companion BV-LRAT proof on i64 that `mul_s5(d, g)` is bit-identical to exact integer
+/// multiplication `d * g` across all d in [-126, 126], g in [-4, 12] (eliminating circularity).
+fn mul_s5_exact_equiv_i64(d: i64, g: i64) -> i64 with [pure]
+  req d >= -126 && d <= 126
+  req g >= -4 && g <= 12
+  ens ret == d * g {
+  mul_s5(d, g)
+}

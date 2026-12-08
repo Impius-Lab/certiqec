@@ -1,0 +1,58 @@
+mod lets2_certified_int6_breaks_trap
+
+/// Same LETS-2 trapping set under certified `int6.S.M` (S=8, M=16, gamma_m0=-3, gamma_m1=0).
+/// Separate memory scale M=16 preserves negative gamma0=-0.2 -> gm0=-3, breaking the
+/// symmetric LETS and converging (`not_yet_converged` violated -> concrete convergence trace!).
+machine Lets2CertifiedBreaksTrap {
+  state {
+    v0: i64,
+    v1: i64,
+    post0: i64,
+    post1: i64,
+    converged: u64
+  }
+  init() {
+    v0 = 20;
+    v1 = 20;
+    post0 = 20;
+    post1 = 20;
+    converged = 0
+  }
+  action certified_step()
+    ens converged <= 1 {
+    let a0: i64 = if v0 < 0 then { 0 - v0 } else { v0 };
+    let a1: i64 = if v1 < 0 then { 0 - v1 } else { v1 };
+    let s0: i64 = if v0 < 0 then { 1 } else { 0 };
+    let s1: i64 = if v1 < 0 then { 1 } else { 0 };
+    let m0_mag: i64 = ((a1 * 6) + 4) >> 3;
+    let m1_mag: i64 = ((a0 * 6) + 4) >> 3;
+    let m0: i64 = if ((1 + s1) & 1) == 1 then { 0 - m0_mag } else { m0_mag };
+    let m1: i64 = if ((1 + s0) & 1) == 1 then { 0 - m1_mag } else { m1_mag };
+
+    // Exact DMem-BP with M=16: gm0 = -3, gm1 = 0
+    let num0: i64 = (20 << 4) + (post0 - 20) * (-3);
+    let an0: i64 = if num0 < 0 then { 0 - num0 } else { num0 };
+    let r0: i64 = (an0 + 8) >> 4;
+    let pe0_u: i64 = if num0 < 0 then { 0 - r0 } else { r0 };
+    let pe0: i64 = if pe0_u < -63 then { -63 } else { if pe0_u > 63 then { 63 } else { pe0_u } };
+
+    let num1: i64 = (20 << 4) + (post1 - 20) * (0);
+    let an1: i64 = if num1 < 0 then { 0 - num1 } else { num1 };
+    let r1: i64 = (an1 + 8) >> 4;
+    let pe1_u: i64 = if num1 < 0 then { 0 - r1 } else { r1 };
+    let pe1: i64 = if pe1_u < -63 then { -63 } else { if pe1_u > 63 then { 63 } else { pe1_u } };
+
+    let np0: i64 = pe0 + m0 + m0;
+    let np1: i64 = pe1 + m1 + m1;
+    post0 = if np0 < -63 then { -63 } else { if np0 > 63 then { 63 } else { np0 } };
+    post1 = if np1 < -63 then { -63 } else { if np1 > 63 then { 63 } else { np1 } };
+    let nv0: i64 = pe0 + m0;
+    let nv1: i64 = pe1 + m1;
+    v0 = if nv0 < -63 then { -63 } else { if nv0 > 63 then { 63 } else { nv0 } };
+    v1 = if nv1 < -63 then { -63 } else { if nv1 > 63 then { 63 } else { nv1 } };
+    let b0: u64 = if post0 < 0 then { 1 } else { 0 };
+    let b1: u64 = if post1 < 0 then { 1 } else { 0 };
+    converged = if ((b0 + b1) & 1) == 1 then { 1 } else { 0 }
+  }
+  inv not_yet_converged { converged == 0 }
+}

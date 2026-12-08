@@ -1,0 +1,129 @@
+mod cnu_int6_sm
+
+fn abs_63(x: i64) -> i64 with [pure] {
+  if x < 0 then { 0 - x } else { x }
+}
+
+fn min_i64(a: i64, b: i64) -> i64 with [pure] {
+  if a < b then { a } else { b }
+}
+
+fn mul_alpha8(m: i64, a: i64) -> i64 with [pure] {
+  if a == 1 then { m }
+  else {
+    if a == 2 then { m << 1 }
+    else {
+      if a == 3 then { (m << 1) + m }
+      else {
+        if a == 4 then { m << 2 }
+        else {
+          if a == 5 then { (m << 2) + m }
+          else {
+            if a == 6 then { (m << 2) + (m << 1) }
+            else {
+              if a == 7 then { (m << 3) - m }
+              else { m << 3 }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+fn is_odd_small(n: i64) -> i64 with [pure] {
+  let n2: i64 = if n >= 4 then { n - 4 } else { n };
+  let n3: i64 = if n2 >= 2 then { n2 - 2 } else { n2 };
+  n3
+}
+
+fn excl_min_63(a0: i64, a1: i64, a2: i64, a3: i64, a4: i64, a5: i64, idx: i64) -> i64 with [pure] {
+  let e0: i64 = if idx == 0 then { 63 } else { a0 };
+  let e1: i64 = if idx == 1 then { 63 } else { a1 };
+  let e2: i64 = if idx == 2 then { 63 } else { a2 };
+  let e3: i64 = if idx == 3 then { 63 } else { a3 };
+  let e4: i64 = if idx == 4 then { 63 } else { a4 };
+  let e5: i64 = if idx == 5 then { 63 } else { a5 };
+  min_i64(min_i64(min_i64(e0, e1), min_i64(e2, e3)), min_i64(e4, e5))
+}
+
+fn excl_sign_63(m0: i64, m1: i64, m2: i64, m3: i64, m4: i64, m5: i64, syn: i64, idx: i64) -> i64 with [pure] {
+  let s0: i64 = if idx != 0 && m0 < 0 then { 1 } else { 0 };
+  let s1: i64 = if idx != 1 && m1 < 0 then { 1 } else { 0 };
+  let s2: i64 = if idx != 2 && m2 < 0 then { 1 } else { 0 };
+  let s3: i64 = if idx != 3 && m3 < 0 then { 1 } else { 0 };
+  let s4: i64 = if idx != 4 && m4 < 0 then { 1 } else { 0 };
+  let s5: i64 = if idx != 5 && m5 < 0 then { 1 } else { 0 };
+  is_odd_small(syn + s0 + s1 + s2 + s3 + s4 + s5)
+}
+
+/// Verified `int6.S.M` degree-6 Check-Node Unit (symmetric [-63, +63], S = 8, M = 16, alpha = alpha_num / 8).
+/// Uses O(d) 1st/2nd minimum tree + round-to-nearest-half-up shift (`(prod + 4) >> 3`).
+/// Proves exact range [-63, 63], exact sign parity, and tight <= 0.5 ULP rounding envelope!
+fn cnu_int6_sm_step(
+  m0: i64,
+  m1: i64,
+  m2: i64,
+  m3: i64,
+  m4: i64,
+  m5: i64,
+  syndrome: i64,
+  target_idx: i64,
+  alpha_num: i64
+) -> i64 with [pure]
+  req m0 >= -63 && m0 <= 63 && m1 >= -63 && m1 <= 63 && m2 >= -63 && m2 <= 63
+  req m3 >= -63 && m3 <= 63 && m4 >= -63 && m4 <= 63 && m5 >= -63 && m5 <= 63
+  req syndrome == 0 || syndrome == 1
+  req target_idx >= 0 && target_idx <= 5
+  req alpha_num >= 1 && alpha_num <= 8
+  ens ret >= -63 && ret <= 63
+  ens (excl_sign_63(m0, m1, m2, m3, m4, m5, syndrome, target_idx) == 1 || ret >= 0)
+  ens (excl_sign_63(m0, m1, m2, m3, m4, m5, syndrome, target_idx) == 0 || ret <= 0)
+  ens (abs_63(ret) << 3) + 3 >= mul_alpha8(excl_min_63(abs_63(m0), abs_63(m1), abs_63(m2), abs_63(m3), abs_63(m4), abs_63(m5), target_idx), alpha_num)
+  ens mul_alpha8(excl_min_63(abs_63(m0), abs_63(m1), abs_63(m2), abs_63(m3), abs_63(m4), abs_63(m5), target_idx), alpha_num) + 4 >= (abs_63(ret) << 3) {
+  let a0: i64 = abs_63(m0);
+  let a1: i64 = abs_63(m1);
+  let a2: i64 = abs_63(m2);
+  let a3: i64 = abs_63(m3);
+  let a4: i64 = abs_63(m4);
+  let a5: i64 = abs_63(m5);
+
+  let lo01: i64 = if a0 < a1 then { a0 } else { a1 };
+  let hi01: i64 = if a0 < a1 then { a1 } else { a0 };
+  let lo23: i64 = if a2 < a3 then { a2 } else { a3 };
+  let hi23: i64 = if a2 < a3 then { a3 } else { a2 };
+  let lo45: i64 = if a4 < a5 then { a4 } else { a5 };
+  let hi45: i64 = if a4 < a5 then { a5 } else { a4 };
+
+  let m1_03: i64 = if lo01 < lo23 then { lo01 } else { lo23 };
+  let m2_03: i64 = if lo01 < lo23 then { min_i64(hi01, lo23) } else { min_i64(lo01, hi23) };
+
+  let min1: i64 = if m1_03 < lo45 then { m1_03 } else { lo45 };
+  let min2: i64 = if m1_03 < lo45 then { min_i64(m2_03, lo45) } else { min_i64(m1_03, hi45) };
+
+  let cur_a: i64 = if target_idx == 0 then { a0 }
+    else { if target_idx == 1 then { a1 }
+    else { if target_idx == 2 then { a2 }
+    else { if target_idx == 3 then { a3 }
+    else { if target_idx == 4 then { a4 } else { a5 } } } } };
+
+  let cur_neg: i64 = if target_idx == 0 then { if m0 < 0 then { 1 } else { 0 } }
+    else { if target_idx == 1 then { if m1 < 0 then { 1 } else { 0 } }
+    else { if target_idx == 2 then { if m2 < 0 then { 1 } else { 0 } }
+    else { if target_idx == 3 then { if m3 < 0 then { 1 } else { 0 } }
+    else { if target_idx == 4 then { if m4 < 0 then { 1 } else { 0 } }
+    else { if m5 < 0 then { 1 } else { 0 } } } } } };
+
+  let total_neg: i64 = syndrome
+    + (if m0 < 0 then { 1 } else { 0 })
+    + (if m1 < 0 then { 1 } else { 0 })
+    + (if m2 < 0 then { 1 } else { 0 })
+    + (if m3 < 0 then { 1 } else { 0 })
+    + (if m4 < 0 then { 1 } else { 0 })
+    + (if m5 < 0 then { 1 } else { 0 });
+  let out_sign: i64 = is_odd_small(total_neg - cur_neg);
+
+  let sel_mag: i64 = if cur_a == min1 then { min2 } else { min1 };
+  let scaled_mag: i64 = (mul_alpha8(sel_mag, alpha_num) + 4) >> 3;
+  if out_sign == 1 then { 0 - scaled_mag } else { scaled_mag }
+}

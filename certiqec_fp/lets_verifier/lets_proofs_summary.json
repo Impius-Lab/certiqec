@@ -1,0 +1,94 @@
+{
+  "lets2_witness_params": {
+    "prior_llr": 2.5,
+    "alpha": 0.75,
+    "gamma0": -0.2,
+    "gamma1": 0.0,
+    "f64_trace": {
+      "converged": true,
+      "iters": 7,
+      "bits": [
+        0,
+        1
+      ]
+    },
+    "relay_int_s4_trace": {
+      "converged": false,
+      "iters": 10,
+      "bits": [
+        0,
+        0
+      ]
+    },
+    "certified_int6_sm_trace": {
+      "converged": true,
+      "iters": 7,
+      "bits": [
+        0,
+        1
+      ]
+    }
+  },
+  "machines": {
+    "lets1_int4_trap": {
+      "status": "INDUCTIVE_PROVED",
+      "verified": true,
+      "safe_up_to_k": true,
+      "inductive_proved": true,
+      "bmc_steps": 8,
+      "violation_depth": null,
+      "violated_invariant": null,
+      "elapsed_ms": 455
+    },
+    "lets1_int6_converges": {
+      "status": "ATTACK_TRACE_FOUND",
+      "verified": false,
+      "safe_up_to_k": false,
+      "inductive_proved": null,
+      "bmc_steps": 5,
+      "violation_depth": 1,
+      "violated_invariant": "not_yet_converged",
+      "elapsed_ms": 8
+    },
+    "lets2_relay_issue45_trap": {
+      "status": "INDUCTIVE_PROVED",
+      "verified": true,
+      "safe_up_to_k": true,
+      "inductive_proved": true,
+      "bmc_steps": 8,
+      "violation_depth": null,
+      "violated_invariant": null,
+      "elapsed_ms": 2674
+    },
+    "lets2_certified_int6_breaks_trap": {
+      "status": "ATTACK_TRACE_FOUND",
+      "verified": false,
+      "safe_up_to_k": false,
+      "inductive_proved": null,
+      "bmc_steps": 9,
+      "violation_depth": 7,
+      "violated_invariant": "not_yet_converged",
+      "elapsed_ms": 727
+    },
+    "lets3_relay_wraparound_trap": {
+      "status": "ATTACK_TRACE_FOUND",
+      "verified": false,
+      "safe_up_to_k": false,
+      "inductive_proved": null,
+      "bmc_steps": 3,
+      "violation_depth": 1,
+      "violated_invariant": "zero_spurious_flips",
+      "elapsed_ms": 28
+    },
+    "lets3_certified_sat_safe": {
+      "status": "INDUCTIVE_PROVED",
+      "verified": true,
+      "safe_up_to_k": true,
+      "inductive_proved": true,
+      "bmc_steps": 6,
+      "violation_depth": null,
+      "violated_invariant": null,
+      "elapsed_ms": 158
+    }
+  }
+}

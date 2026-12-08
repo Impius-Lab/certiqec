@@ -1,0 +1,145 @@
+{
+  "module": "certimwpf_u128_dual_cert",
+  "functions_certified": 5,
+  "total_rup_steps": 196414,
+  "total_rat_steps": 0,
+  "zero_z3_zero_cadical_replay": true,
+  "tamper_checks_passed": 20,
+  "functions": {
+    "certimwpf_u128_exact_slack": {
+      "status": "VERIFIED_LRAT",
+      "binwire_fn_hash_hex": "a02805c35a1db81cf1cb650a409833b3a53f788570ef596dbb7ae60674df564e",
+      "receipt_file": "certimwpf_u128_exact_slack.lrat.json",
+      "obligations": 7,
+      "rup_steps": 37384,
+      "rat_steps": 0,
+      "zero_solver_replay_ok": true,
+      "tamper_checks": {
+        "source_body_past_fn": {
+          "rc": 1,
+          "rejected": true
+        },
+        "binwire_fn_hash_hex": {
+          "rc": 1,
+          "rejected": true
+        },
+        "receipt_blake3_hex": {
+          "rc": 1,
+          "rejected": true
+        },
+        "receipts_0_lrat_hash_hex": {
+          "rc": 1,
+          "rejected": true
+        }
+      }
+    },
+    "certimwpf_u128_weak_duality_cover": {
+      "status": "VERIFIED_LRAT",
+      "binwire_fn_hash_hex": "a02805c35a1db81cf1cb650a409833b3a53f788570ef596dbb7ae60674df564e",
+      "receipt_file": "certimwpf_u128_weak_duality_cover.lrat.json",
+      "obligations": 3,
+      "rup_steps": 48618,
+      "rat_steps": 0,
+      "zero_solver_replay_ok": true,
+      "tamper_checks": {
+        "source_body_past_fn": {
+          "rc": 1,
+          "rejected": true
+        },
+        "binwire_fn_hash_hex": {
+          "rc": 1,
+          "rejected": true
+        },
+        "receipt_blake3_hex": {
+          "rc": 1,
+          "rejected": true
+        },
+        "receipts_0_lrat_hash_hex": {
+          "rc": 1,
+          "rejected": true
+        }
+      }
+    },
+    "certimwpf_u128_safe_grow_step": {
+      "status": "VERIFIED_LRAT",
+      "binwire_fn_hash_hex": "a02805c35a1db81cf1cb650a409833b3a53f788570ef596dbb7ae60674df564e",
+      "receipt_file": "certimwpf_u128_safe_grow_step.lrat.json",
+      "obligations": 5,
+      "rup_steps": 107556,
+      "rat_steps": 0,
+      "zero_solver_replay_ok": true,
+      "tamper_checks": {
+        "source_body_past_fn": {
+          "rc": 1,
+          "rejected": true
+        },
+        "binwire_fn_hash_hex": {
+          "rc": 1,
+          "rejected": true
+        },
+        "receipt_blake3_hex": {
+          "rc": 1,
+          "rejected": true
+        },
+        "receipts_0_lrat_hash_hex": {
+          "rc": 1,
+          "rejected": true
+        }
+      }
+    },
+    "ieee754_canon_key_u128": {
+      "status": "VERIFIED_LRAT",
+      "binwire_fn_hash_hex": "a02805c35a1db81cf1cb650a409833b3a53f788570ef596dbb7ae60674df564e",
+      "receipt_file": "ieee754_canon_key_u128.lrat.json",
+      "obligations": 2,
+      "rup_steps": 451,
+      "rat_steps": 0,
+      "zero_solver_replay_ok": true,
+      "tamper_checks": {
+        "source_body_past_fn": {
+          "rc": 1,
+          "rejected": true
+        },
+        "binwire_fn_hash_hex": {
+          "rc": 1,
+          "rejected": true
+        },
+        "receipt_blake3_hex": {
+          "rc": 1,
+          "rejected": true
+        },
+        "receipts_0_lrat_hash_hex": {
+          "rc": 1,
+          "rejected": true
+        }
+      }
+    },
+    "certimwpf_u128_total_order_transitivity": {
+      "status": "VERIFIED_LRAT",
+      "binwire_fn_hash_hex": "a02805c35a1db81cf1cb650a409833b3a53f788570ef596dbb7ae60674df564e",
+      "receipt_file": "certimwpf_u128_total_order_transitivity.lrat.json",
+      "obligations": 3,
+      "rup_steps": 2405,
+      "rat_steps": 0,
+      "zero_solver_replay_ok": true,
+      "tamper_checks": {
+        "source_body_past_fn": {
+          "rc": 1,
+          "rejected": true
+        },
+        "binwire_fn_hash_hex": {
+          "rc": 1,
+          "rejected": true
+        },
+        "receipt_blake3_hex": {
+          "rc": 1,
+          "rejected": true
+        },
+        "receipts_0_lrat_hash_hex": {
+          "rc": 1,
+          "rejected": true
+        }
+      }
+    }
+  }
+}

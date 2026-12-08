@@ -1,0 +1,485 @@
+{
+  "sm_mwpf_fuzzy_violates": {
+    "status": "VIOLATIONS_FOUND",
+    "files_audited": 1,
+    "functions_audited": 2,
+    "clean_count": 0,
+    "violations_found": 2,
+    "verified_functions": [],
+    "findings": [
+      {
+        "rule_id": "A11_STATE_MACHINE_BMC_ATTACK",
+        "severity": "CRITICAL",
+        "file": "C:\\Users\\Houssem\\Documents\\research\\axiom-science\\wave4e_certimwpf\\axiom_specs\\sm_mwpf_fuzzy_violates.axiom",
+        "function": "machine::MwpfFuzzyDualMachine",
+        "summary": "1-transaction attack trace violates invariant 'exact_dual_feasible' on machine 'MwpfFuzzyDualMachine'",
+        "minimized_witness": {
+          "steps": [
+            {
+              "action": "grow_fuzzy",
+              "arg_types": {
+                "p0": "u64"
+              },
+              "args": {
+                "p0": "166666666670"
+              },
+              "state_after": {
+                "dual_obj": "500000000010",
+                "y0": "166666666670",
+                "y1": "166666666670",
+                "y2": "166666666670"
+              },
+              "state_before": {
+                "dual_obj": "0",
+                "y0": "0",
+                "y1": "0",
+                "y2": "0"
+              },
+              "step": 0
+            }
+          ],
+          "violation_depth": 1
+        },
+        "witness_outputs": {
+          "dual_obj": "500000000010",
+          "y0": "166666666670",
+          "y1": "166666666670",
+          "y2": "166666666670"
+        },
+        "z3_verified": true,
+        "remediation_hint": "Strengthen action preconditions or state accounting to block multi-transaction invariant violations"
+      },
+      {
+        "rule_id": "A12_STATE_MACHINE_INDUCTIVE_VIOLATION",
+        "severity": "CRITICAL",
+        "file": "C:\\Users\\Houssem\\Documents\\research\\axiom-science\\wave4e_certimwpf\\axiom_specs\\sm_mwpf_fuzzy_violates.axiom",
+        "function": "machine::MwpfFuzzyDualMachine",
+        "summary": "Machine 'MwpfFuzzyDualMachine' failed unbounded inductive/reentrancy proof (base=true, actions=false, reentrancy=true)",
+        "minimized_witness": {
+          "failed_obligations": [
+            {
+              "counterexample": {
+                "dual_obj": "2",
+                "dual_obj'": "3",
+                "p0": "1",
+                "y0": "0",
+                "y0'": "1",
+                "y1": "0",
+                "y2": "500000000000"
+              },
+              "kind": "inductive_step",
+              "name": "step::tune_fuzzy::exact_dual_feasible",
+              "proved": false,
+              "value_types": {
+                "dual_obj": "u64",
+                "p0": "u64",
+                "y0": "u64",
+                "y1": "u64",
+                "y2": "u64"
+              }
+            },
+            {
+              "counterexample": {
+                "dual_obj": "500000000000",
+                "dual_obj'": "500000000001",
+                "p0": "1",
+                "y0": "8",
+                "y0'": "9",
+                "y1": "137755623416",
+                "y2": "102760447994"
+              },
+              "kind": "inductive_step",
+              "name": "step::tune_fuzzy::weak_duality_sound",
+              "proved": false,
+              "value_types": {
+                "dual_obj": "u64",
+                "p0": "u64",
+                "y0": "u64",
+                "y1": "u64",
+                "y2": "u64"
+              }
+            },
+            {
+              "counterexample": {
+                "dual_obj": "1558253138",
+                "dual_obj'": "1558253246",
+                "p0": "36",
+                "y0": "13266583553",
+                "y0'": "13266583589",
+                "y1": "413283812338",
+                "y1'": "413283812374",
+                "y2": "73449604002",
+                "y2'": "73449604038"
+              },
+              "kind": "inductive_step",
+              "name": "step::grow_fuzzy::exact_dual_feasible",
+              "proved": false,
+              "value_types": {
+                "dual_obj": "u64",
+                "p0": "u64",
+                "y0": "u64",
+                "y1": "u64",
+                "y2": "u64"
+              }
+            },
+            {
+              "counterexample": {
+                "dual_obj": "69161095731",
+                "dual_obj'": "500000004993",
+                "p0": "143612969754",
+                "y0": "5248131046",
+                "y0'": "148861100800",
+                "y1": "7751073894",
+                "y1'": "151364043648",
+                "y2": "1224998758",
+                "y2'": "144837968512"
+              },
+              "kind": "inductive_step",
+              "name": "step::grow_fuzzy::weak_duality_sound",
+              "proved": false,
+              "value_types": {
+                "dual_obj": "u64",
+                "p0": "u64",
+                "y0": "u64",
+                "y1": "u64",
+                "y2": "u64"
+              }
+            }
+          ]
+        },
+        "witness_outputs": {
+          "all_actions_proved": false,
+          "base_proved": true,
+          "reentrancy_safe": true
+        },
+        "z3_verified": true,
+        "remediation_hint": "Strengthen machine invariants or action preconditions so all inductive obligations prove UNSAT"
+      }
+    ],
+    "skipped_functions": [],
+    "state_machine_bmc": [
+      {
+        "machine_name": "MwpfFuzzyDualMachine",
+        "k_steps": 6,
+        "safe_up_to_k": false,
+        "var_types": {
+          "dual_obj": "u64",
+          "y0": "u64",
+          "y1": "u64",
+          "y2": "u64"
+        },
+        "attack_trace": {
+          "machine_name": "MwpfFuzzyDualMachine",
+          "violated_invariant": "exact_dual_feasible",
+          "violation_depth": 1,
+          "var_types": {
+            "dual_obj": "u64",
+            "y0": "u64",
+            "y1": "u64",
+            "y2": "u64"
+          },
+          "init_args": {},
+          "init_state": {
+            "dual_obj": "0",
+            "y0": "0",
+            "y1": "0",
+            "y2": "0"
+          },
+          "steps": [
+            {
+              "step": 0,
+              "action": "grow_fuzzy",
+              "args": {
+                "p0": "166666666670"
+              },
+              "arg_types": {
+                "p0": "u64"
+              },
+              "state_before": {
+                "dual_obj": "0",
+                "y0": "0",
+                "y1": "0",
+                "y2": "0"
+              },
+              "state_after": {
+                "dual_obj": "500000000010",
+                "y0": "166666666670",
+                "y1": "166666666670",
+                "y2": "166666666670"
+              }
+            }
+          ],
+          "final_state": {
+            "dual_obj": "500000000010",
+            "y0": "166666666670",
+            "y1": "166666666670",
+            "y2": "166666666670"
+          }
+        },
+        "elapsed_ms": 17
+      }
+    ],
+    "state_machine_inductive": [
+      {
+        "machine_name": "MwpfFuzzyDualMachine",
+        "inductive_proved": false,
+        "base_proved": true,
+        "all_actions_proved": false,
+        "reentrancy_safe": true,
+        "var_types": {
+          "dual_obj": "u64",
+          "y0": "u64",
+          "y1": "u64",
+          "y2": "u64"
+        },
+        "obligations": [
+          {
+            "name": "base::exact_dual_feasible",
+            "kind": "base",
+            "proved": true,
+            "counterexample": null,
+            "value_types": {
+              "dual_obj": "u64",
+              "y0": "u64",
+              "y1": "u64",
+              "y2": "u64"
+            }
+          },
+          {
+            "name": "base::weak_duality_sound",
+            "kind": "base",
+            "proved": true,
+            "counterexample": null,
+            "value_types": {
+              "dual_obj": "u64",
+              "y0": "u64",
+              "y1": "u64",
+              "y2": "u64"
+            }
+          },
+          {
+            "name": "step::tune_fuzzy::exact_dual_feasible",
+            "kind": "inductive_step",
+            "proved": false,
+            "counterexample": {
+              "dual_obj": "2",
+              "dual_obj'": "3",
+              "p0": "1",
+              "y0": "0",
+              "y0'": "1",
+              "y1": "0",
+              "y2": "500000000000"
+            },
+            "value_types": {
+              "dual_obj": "u64",
+              "p0": "u64",
+              "y0": "u64",
+              "y1": "u64",
+              "y2": "u64"
+            }
+          },
+          {
+            "name": "step::tune_fuzzy::weak_duality_sound",
+            "kind": "inductive_step",
+            "proved": false,
+            "counterexample": {
+              "dual_obj": "500000000000",
+              "dual_obj'": "500000000001",
+              "p0": "1",
+              "y0": "8",
+              "y0'": "9",
+              "y1": "137755623416",
+              "y2": "102760447994"
+            },
+            "value_types": {
+              "dual_obj": "u64",
+              "p0": "u64",
+              "y0": "u64",
+              "y1": "u64",
+              "y2": "u64"
+            }
+          },
+          {
+            "name": "step::grow_fuzzy::exact_dual_feasible",
+            "kind": "inductive_step",
+            "proved": false,
+            "counterexample": {
+              "dual_obj": "1558253138",
+              "dual_obj'": "1558253246",
+              "p0": "36",
+              "y0": "13266583553",
+              "y0'": "13266583589",
+              "y1": "413283812338",
+              "y1'": "413283812374",
+              "y2": "73449604002",
+              "y2'": "73449604038"
+            },
+            "value_types": {
+              "dual_obj": "u64",
+              "p0": "u64",
+              "y0": "u64",
+              "y1": "u64",
+              "y2": "u64"
+            }
+          },
+          {
+            "name": "step::grow_fuzzy::weak_duality_sound",
+            "kind": "inductive_step",
+            "proved": false,
+            "counterexample": {
+              "dual_obj": "69161095731",
+              "dual_obj'": "500000004993",
+              "p0": "143612969754",
+              "y0": "5248131046",
+              "y0'": "148861100800",
+              "y1": "7751073894",
+              "y1'": "151364043648",
+              "y2": "1224998758",
+              "y2'": "144837968512"
+            },
+            "value_types": {
+              "dual_obj": "u64",
+              "p0": "u64",
+              "y0": "u64",
+              "y1": "u64",
+              "y2": "u64"
+            }
+          }
+        ],
+        "elapsed_ms": 192
+      }
+    ]
+  },
+  "sm_certimwpf_safe": {
+    "status": "CLEAN",
+    "files_audited": 1,
+    "functions_audited": 2,
+    "clean_count": 2,
+    "violations_found": 0,
+    "verified_functions": [
+      {
+        "file": "C:\\Users\\Houssem\\Documents\\research\\axiom-science\\wave4e_certimwpf\\axiom_specs\\sm_certimwpf_safe.axiom",
+        "function": "machine::CertiMwpfSafeMachine",
+        "rule_id": "A11_STATE_MACHINE_BMC",
+        "verdict": "SAFE_UP_TO_K(6)"
+      },
+      {
+        "file": "C:\\Users\\Houssem\\Documents\\research\\axiom-science\\wave4e_certimwpf\\axiom_specs\\sm_certimwpf_safe.axiom",
+        "function": "machine::CertiMwpfSafeMachine",
+        "rule_id": "A12_STATE_MACHINE_INDUCTIVE",
+        "verdict": "VERIFIED_UNSAT"
+      }
+    ],
+    "findings": [],
+    "skipped_functions": [],
+    "state_machine_bmc": [
+      {
+        "machine_name": "CertiMwpfSafeMachine",
+        "k_steps": 6,
+        "safe_up_to_k": true,
+        "var_types": {
+          "cert_valid": "u64",
+          "dual_obj": "u64",
+          "edge_growth": "u64",
+          "slack_rem": "u64"
+        },
+        "attack_trace": null,
+        "elapsed_ms": 66875
+      }
+    ],
+    "state_machine_inductive": [
+      {
+        "machine_name": "CertiMwpfSafeMachine",
+        "inductive_proved": true,
+        "base_proved": true,
+        "all_actions_proved": true,
+        "reentrancy_safe": true,
+        "var_types": {
+          "cert_valid": "u64",
+          "dual_obj": "u64",
+          "edge_growth": "u64",
+          "slack_rem": "u64"
+        },
+        "obligations": [
+          {
+            "name": "base::weak_duality_and_cert",
+            "kind": "base",
+            "proved": true,
+            "counterexample": null,
+            "value_types": {
+              "cert_valid": "u64",
+              "dual_obj": "u64",
+              "edge_growth": "u64",
+              "slack_rem": "u64"
+            }
+          },
+          {
+            "name": "base::exact_dual_feasible",
+            "kind": "base",
+            "proved": true,
+            "counterexample": null,
+            "value_types": {
+              "cert_valid": "u64",
+              "dual_obj": "u64",
+              "edge_growth": "u64",
+              "slack_rem": "u64"
+            }
+          },
+          {
+            "name": "step::shrink_certified::weak_duality_and_cert",
+            "kind": "inductive_step",
+            "proved": true,
+            "counterexample": null,
+            "value_types": {
+              "cert_valid": "u64",
+              "dual_obj": "u64",
+              "edge_growth": "u64",
+              "p0": "u64",
+              "slack_rem": "u64"
+            }
+          },
+          {
+            "name": "step::shrink_certified::exact_dual_feasible",
+            "kind": "inductive_step",
+            "proved": true,
+            "counterexample": null,
+            "value_types": {
+              "cert_valid": "u64",
+              "dual_obj": "u64",
+              "edge_growth": "u64",
+              "p0": "u64",
+              "slack_rem": "u64"
+            }
+          },
+          {
+            "name": "step::grow_certified::weak_duality_and_cert",
+            "kind": "inductive_step",
+            "proved": true,
+            "counterexample": null,
+            "value_types": {
+              "cert_valid": "u64",
+              "dual_obj": "u64",
+              "edge_growth": "u64",
+              "p0": "u64",
+              "slack_rem": "u64"
+            }
+          },
+          {
+            "name": "step::grow_certified::exact_dual_feasible",
+            "kind": "inductive_step",
+            "proved": true,
+            "counterexample": null,
+            "value_types": {
+              "cert_valid": "u64",
+              "dual_obj": "u64",
+              "edge_growth": "u64",
+              "p0": "u64",
+              "slack_rem": "u64"
+            }
+          }
+        ],
+        "elapsed_ms": 1588
+      }
+    ]
+  }
+}
