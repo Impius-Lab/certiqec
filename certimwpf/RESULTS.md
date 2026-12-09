@@ -1,6 +1,6 @@
 # Wave 4E (`CertiMWPF`) — Lifting & Certifying Modern Rust Hypergraph Primal-Dual QEC Decoders (`yuewuo/mwpf v0.2.19` + `yuewuo/fusion-blossom v0.2.13`)
 
-- **AXIOM Compiler & TCB:** Live unmodified `AXIOM v12.0.1` (`C:\Users\Houssem\.local\bin\axiom.exe`, `axiom_lift_rust` `syn 2`, `A13-v2` Z3 `QF_FP`, `AXIOM-SM`, zero-trust `axiom-bv-lrat-tcb` / `axiom-lrat-tcb` — **0 Z3 / 0 CaDiCaL at receipt replay**)
+- **AXIOM Compiler & TCB:** Live unmodified `AXIOM v12.0.1` (`https://github.com/Impius-Lab/axiom`, `axiom_lift_rust` `syn 2`, `A13-v2` Z3 `QF_FP`, `AXIOM-SM`, zero-trust `axiom-bv-lrat-tcb` / `axiom-lrat-tcb` — **0 Z3 / 0 CaDiCaL at receipt replay**)
 - **Upstream Baselines Audited (Read-Only, Unmodified):**
   - [`yuewuo/mwpf v0.2.19`](https://github.com/yuewuo/mwpf) pinned at commit `f62ee179faa83a34372fd1f2fe9c450f1edd2eaa` (`third_party_baselines/mwpf/`, `git status --porcelain` clean)
   - [`yuewuo/fusion-blossom v0.2.13`](https://github.com/yuewuo/fusion-blossom) pinned at commit `fa690600e4db8462ccb2a50a032efbf2fa5f66d0` (`third_party_baselines/fusion-blossom/`, `git status --porcelain` clean)

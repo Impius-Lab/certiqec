@@ -113,7 +113,12 @@ All 5 `u128` lemmas (using genuine `> 2^64` bounds `10^24`) replay independently
 
 ## 5. Reproducibility Commands
 
-```powershell
-# 1. Run full pytest verification suite (C++ -O0/-O3, Rust debug/release, AXIOM zero-solver + tamper, RESULTS.md parity)
-& "c:\Users\Houssem\Documents\research\axiom-science\.venv\Scripts\python.exe" -B -m pytest -v "c:\Users\Houssem\Documents\research\axiom-science\wave5b_certitesseract\tests\test_certitesseract.py"
+```bash
+# 1. Standalone `#![forbid(unsafe_code)]` Rust kernel (zero external deps, 50k stress + C++ parity)
+cargo test --manifest-path certitesseract/certitesseract_crate/Cargo.toml --release
+
+# 2. Offline zero-solver BV-LRAT replay (using `axiom` from https://github.com/Impius-Lab/axiom)
+axiom verify-lrat certitesseract/axiom_specs/certitesseract_u128_admissibility.axiom \
+  --function certi_u128_admissibility_k3 \
+  --receipt certitesseract/axiom_specs/lrat_receipts/certi_u128_admissibility_k3.lrat.json --json
 ```

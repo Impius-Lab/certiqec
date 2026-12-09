@@ -1,6 +1,6 @@
 # Wave 2A-Phys (`CertiQEC-FP`) — Formally Verified Real-Time Fixed-Point qLDPC Hardware Decoders
 
-- **AXIOM Compiler & TCB:** Unmodified `AXIOM v10.0.0` (`C:\Users\Houssem\.local\bin\axiom.exe`, zero-trust `axiom-bv-lrat-tcb` + `axiom-lrat-tcb`, **0 Z3 in TCB**)
+- **AXIOM Compiler & TCB:** Unmodified `AXIOM v10.0.0` (`https://github.com/Impius-Lab/axiom`, zero-trust `axiom-bv-lrat-tcb` + `axiom-lrat-tcb`, **0 Z3 in TCB**)
 - **Upstream Baseline Audited (Read-Only):** [`trmue/relay v0.3.0`](https://github.com/trmue/relay) pinned at commit `5eb5b8fc61b2169066962ef90e4a6826024b5565` (`third_party_baselines/relay/`, `git status --short` clean)
 - **Live GPU Hardware:** NVIDIA GeForce RTX 3060 (`sm_86`, 12288 MiB, Windows Driver `610.88`, executed live via `nvcuda.dll`)
 - **Verification Tier:** Full end-to-end execution across live upstream `cargo test` (debug + `--release`), standalone `axiom verify-lrat --timeout-ms 60000 --json`, 1-byte tamper rejection (`E0331_LRAT_HASH_MISMATCH`), `AXIOM-SM` BMC + unbounded induction, live 3-way hardware execution (`WASI 0.2 == Cranelift Native x86_64 DLL == RTX 3060 CUDA PTX`), and live `Stim` Bivariate Bicycle benchmarks (`pytest` 100% passing).
@@ -144,12 +144,8 @@ Executed head-to-head on identical `Stim`-sampled syndrome datasets (`repro_carg
 
 ## 5. Exact Reproduction Commands
 
-```powershell
+```bash
 # 1. KG-P1 live upstream relay_bp v0.3.0 bug reproductions (debug panics + release silent wraparound)
-cd c:\Users\Houssem\Documents\research\axiom-science\wave2a_qec_decoders\repro_cargo_tests
-C:\Users\Houssem\.cargo\bin\cargo.exe test --lib -- --nocapture
-C:\Users\Houssem\.cargo\bin\cargo.exe test --lib --release -- --nocapture
-
-# 2. Full end-to-end pytest suite (KG-P1 + all 15 standalone BV-LRAT replays + E0331 tamper + LETS + RTX 3060 parity + Stim BB benchmarks)
-c:\Users\Houssem\Documents\research\axiom-science\wave2a_qec_decoders\.venv\Scripts\pytest.exe -v c:\Users\Houssem\Documents\research\axiom-science\wave2a_qec_decoders\tests\test_certiqec_fp.py
+cargo test --manifest-path certiqec_fp/repro_cargo_tests/Cargo.toml --lib -- --nocapture
+cargo test --manifest-path certiqec_fp/repro_cargo_tests/Cargo.toml --lib --release -- --nocapture
 ```

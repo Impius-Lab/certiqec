@@ -15,9 +15,11 @@ import sys
 import tempfile
 from pathlib import Path
 
-AXIOM_EXE = Path(r"C:\Users\Houssem\.local\bin\axiom.exe")
-Z3_EXE = Path(r"C:\Users\Houssem\Documents\AI_PROGRAMMING_LANGUAGE\experiments\.venv\bin\z3.exe")
-CADICAL_EXE = Path.home() / ".local" / "bin" / "cadical.exe"
+import shutil
+
+AXIOM_EXE = Path(os.environ.get("AXIOM_BIN") or shutil.which("axiom") or "axiom")
+Z3_EXE = Path(os.environ.get("AXIOM_Z3_PATH") or shutil.which("z3") or "z3")
+CADICAL_EXE = Path(os.environ.get("AXIOM_CADICAL_PATH") or shutil.which("cadical") or "cadical")
 
 ROOT = Path(__file__).resolve().parent
 

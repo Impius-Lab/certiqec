@@ -6,7 +6,7 @@ For every certified kernel in `certified_nodes/*.axiom`:
 2. Runs `axiom_compile_and_diff(target='wasm32-wasi', verify_lrat=True)` to generate the
    zero-trust `BV-LRAT` proof receipt (`receipts/<fn>.lrat.json`) + Wasm differential parity check.
 3. Independently replays the saved receipt using standalone
-   `C:\\Users\\Houssem\\.local\\bin\\axiom.exe verify-lrat <file> --function <fn> --receipt <receipt> --timeout-ms 60000 --json`
+   `axiom verify-lrat <file> --function <fn> --receipt <receipt> --timeout-ms 60000 --json`
    (ZERO Z3 in TCB), recording `binwire_fn_hash_hex`, `receipt_blake3_hex`, and receipt SHA-256.
 4. Executes 1-byte tamper rejection tests (both source tamper & receipt tamper) confirming
    fail-closed `E0331_LRAT_HASH_MISMATCH` on temp copies.

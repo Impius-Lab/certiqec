@@ -6,6 +6,7 @@
 #include <chrono>
 #include <cmath>
 #include <cstdint>
+#include <cstdlib>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
@@ -861,6 +862,11 @@ int main(int argc, char** argv) {
   std::string parity_json_path;
   bool run_bench = true;
 
+  std::string repo_root =
+      std::getenv("TESSERACT_REPO_ROOT") ? std::getenv("TESSERACT_REPO_ROOT") : "third_party/tesseract-decoder";
+  std::string wave4e_root =
+      std::getenv("CERTIMWPF_DATA_ROOT") ? std::getenv("CERTIMWPF_DATA_ROOT") : "../certimwpf";
+
   for (int i = 1; i < argc; ++i) {
     std::string arg = argv[i];
     if (arg == "--mode" && i + 1 < argc) {
@@ -869,16 +875,14 @@ int main(int argc, char** argv) {
       out_json_path = argv[++i];
     } else if (arg == "--parity-out" && i + 1 < argc) {
       parity_json_path = argv[++i];
+    } else if (arg == "--repo-root" && i + 1 < argc) {
+      repo_root = argv[++i];
+    } else if (arg == "--data-root" && i + 1 < argc) {
+      wave4e_root = argv[++i];
     } else if (arg == "--repro-only") {
       run_bench = false;
     }
   }
-
-  const std::string repo_root =
-      "/mnt/c/Users/Houssem/Documents/research/axiom-science/wave5b_certitesseract/"
-      "upstream_readonly/tesseract-decoder";
-  const std::string wave4e_root =
-      "/mnt/c/Users/Houssem/Documents/research/axiom-science/wave4e_certimwpf";
 
   json report;
   report["build_mode"] = build_mode;

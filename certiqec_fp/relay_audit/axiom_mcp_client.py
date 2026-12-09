@@ -1,25 +1,23 @@
-"""Minimal deterministic stdio JSON-RPC 2.0 client for AXIOM v10.0.0 mcp-compiler.
+"""Minimal deterministic stdio JSON-RPC 2.0 client for AXIOM mcp-compiler.
 
-Invokes C:\\Users\\Houssem\\.local\\bin\\axiom.exe mcp-compiler --transport stdio
-with AXIOM_Z3_PATH and AXIOM_CADICAL_PATH configured explicitly so swarm worker
-subshells can call all 14 AXIOM v10.0.0 MCP tools reliably.
+Invokes `axiom mcp-compiler --transport stdio` (configurable via `AXIOM_BIN`,
+`AXIOM_Z3_PATH`, and `AXIOM_CADICAL_PATH`) to call all 14 AXIOM MCP tools.
 """
 
 from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 from typing import Any
 
-AXIOM_EXE = Path(r"C:\Users\Houssem\.local\bin\axiom.exe")
-AXIOM_Z3_PATH = Path(
-    r"C:\Users\Houssem\Documents\AI_PROGRAMMING_LANGUAGE\experiments\.venv\bin\z3.exe"
-)
-AXIOM_CADICAL_PATH = Path(r"C:\Users\Houssem\.local\bin\cadical.exe")
-CARGO_BIN = Path(r"C:\Users\Houssem\.cargo\bin")
+AXIOM_EXE = Path(os.environ.get("AXIOM_BIN") or shutil.which("axiom") or "axiom")
+AXIOM_Z3_PATH = Path(os.environ.get("AXIOM_Z3_PATH") or shutil.which("z3") or "z3")
+AXIOM_CADICAL_PATH = Path(os.environ.get("AXIOM_CADICAL_PATH") or shutil.which("cadical") or "cadical")
+CARGO_BIN = Path.home() / ".cargo" / "bin"
 
 
 def build_axiom_env() -> dict[str, str]:
@@ -27,7 +25,7 @@ def build_axiom_env() -> dict[str, str]:
     env["AXIOM_Z3_PATH"] = str(AXIOM_Z3_PATH)
     env["AXIOM_CADICAL_PATH"] = str(AXIOM_CADICAL_PATH)
     path_parts = [str(AXIOM_EXE.parent), str(CARGO_BIN), env.get("PATH", "")]
-    env["PATH"] = ";".join(p for p in path_parts if p)
+    env["PATH"] = os.pathsep.join(p for p in path_parts if p)
     return env
 
 
